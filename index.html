@@ -1,0 +1,1665 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DripHolmes — Drip Giyim ve Streetwear</title>
+<meta name="description" content="DripHolmes: drip giyim, streetwear, hoodie, tech fleece, eşofman ve aksesuar. Aynı gün kargo, 14 gün iade.">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<style>
+:root{
+  --bg:#ffffff; --panel:#f6f6f6; --panel-2:#efefef; --line:#e2e2e2;
+  --txt:#0a0a0a; --muted:#6b6b6b; --acc:#0a0a0a; --acc-ink:#ffffff; --danger:#d93030;
+  --radius:14px; --max:1280px;
+  --font:"Archivo","Helvetica Neue",Arial,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{overflow-x:hidden;min-width:320px;background:var(--bg);color:var(--txt);font-family:var(--font);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:15px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.hidden{display:none !important}
+
+/* ---------- duyuru şeridi ---------- */
+.marquee{background:var(--acc);color:var(--acc-ink);font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;overflow:hidden;white-space:nowrap;padding:9px 0;max-width:100vw}
+.marquee-track{display:inline-block;animation:slide 26s linear infinite;padding-left:100%}
+.marquee-track span{padding:0 26px}
+@keyframes slide{to{transform:translateX(-100%)}}
+
+/* ---------- ikonlar ---------- */
+.fa-solid,.fa-regular,.fa-brands{line-height:1}
+.ico{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.search .fa-magnifying-glass{color:#8a8a8a;font-size:14px}
+.iconbtn .fa-solid,.iconbtn .fa-regular{font-size:14px}
+.logo .fa-solid{display:none}
+.perk .fa-solid{color:var(--acc);font-size:18px;margin-bottom:8px;display:block}
+.head a .fa-solid{font-size:12px}
+.btn .fa-solid{font-size:13px}
+.dclose .fa-solid{font-size:16px}
+.mclose .fa-solid{font-size:16px}
+.card .add .fa-solid{font-size:12px;margin-right:6px}
+.review .stars .fa-solid{color:var(--acc);font-size:12px}
+.hint .fa-solid{color:var(--acc);margin-right:4px}
+.side button .fa-solid{width:18px;margin-right:8px;font-size:13px}
+.fgrid h4 .fa-solid{font-size:11px;margin-right:6px;color:var(--acc)}
+.order .status .fa-solid{font-size:10px;margin-right:4px}
+.news .fa-solid{color:var(--acc);margin-right:6px}
+.pdetail .pgal{display:flex;flex-direction:column}
+.pdetail .pthumbs{display:flex;gap:10px;padding:12px 14px;border-top:1px solid var(--line)}
+.pdetail .pthumbs button{width:64px;height:64px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#f0f0f0;padding:0}
+.pdetail .pthumbs button.on{border-color:var(--acc)}
+.pdetail .pthumbs img{width:100%;height:100%;object-fit:cover}
+.pdetail .pimg{position:relative}
+.pdetail .pnav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.9);color:#0a0a0a}
+.pdetail .pnav.prev{left:12px}.pdetail .pnav.next{right:12px}
+.pdetail .pcount{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;color:#0a0a0a}
+.pdetail .fav{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.9);color:#0a0a0a}
+.pdetail .fav.on{color:var(--acc);border-color:var(--acc)}
+
+/* ---------- ürün sayfası (tam ekran, aşağı akar) ---------- */
+.pdp{display:block}
+.pdp .pdp-top{max-width:var(--max);margin:0 auto;padding:18px 20px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted)}
+.pdp .crumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pdp .crumb a:hover{color:var(--txt)}
+.pdp .crumb i{font-size:10px;color:#9a9a9a}
+.pdp .pdp-hero{max-width:var(--max);margin:0 auto;padding:18px 20px 8px;display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:start}
+.pdp .gallery{display:flex;flex-direction:column;gap:14px}
+.pdp .gallery .main{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#f2f2f2;aspect-ratio:1/1}
+.pdp .gallery .main img{width:100%;height:100%;object-fit:contain;background:#f2f2f2}
+.pdp .gallery .nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.9);color:#0a0a0a}
+.pdp .gallery .nav.prev{left:14px}.pdp .gallery .nav.next{right:14px}
+.pdp .gallery .count{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;color:#0a0a0a}
+.pdp .gallery .fav{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.9);color:#0a0a0a}
+.pdp .gallery .fav.on{color:#0a0a0a;border-color:#0a0a0a}
+.pdp .thumbs{display:flex;gap:10px;flex-wrap:wrap}
+.pdp .thumbs button{width:78px;height:78px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#f2f2f2;padding:0}
+.pdp .thumbs button.on{border-color:#0a0a0a}
+.pdp .thumbs img{width:100%;height:100%;object-fit:cover}
+.pdp .info h1{margin:6px 0 10px;font-size:clamp(26px,3vw,38px);line-height:1.08;letter-spacing:-.01em;font-weight:900;text-transform:uppercase}
+.pdp .info .brand{font-size:12px;letter-spacing:.16em;color:var(--muted);font-weight:800}
+.pdp .info .price{display:flex;align-items:baseline;gap:12px;margin:14px 0 6px}
+.pdp .info .price b{font-size:32px;font-weight:900}
+.pdp .info .price s{color:#8a8a8a;font-size:18px}
+.pdp .info .price .disc{position:static;background:var(--acc);color:var(--acc-ink);font-size:12px;font-weight:900;padding:4px 9px;border-radius:999px}
+.pdp .info .desc{color:var(--muted);font-size:15px;line-height:1.7;margin:0 0 20px}
+.pdp .info .lbl{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;display:block;margin-bottom:8px}
+.pdp .info .sizesel{margin:0 0 8px}
+.pdp .info .sizesel button{min-width:54px;height:46px;font-size:14px}
+.pdp .info .stockline{margin:0 0 16px;font-size:13px;color:var(--muted)}
+.pdp .info .stockline i{margin-right:6px;color:var(--txt)}
+.pdp .info .cta-row{display:flex;gap:10px;align-items:stretch}
+.pdp .info .cta-row .btn{height:54px;flex:1;font-size:15px}
+.pdp .info .cta-row .qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;height:54px;padding:0 6px}
+.pdp .info .cta-row .qty button{width:38px;height:38px;background:none;border:0;color:var(--txt);font-size:16px}
+.pdp .info .cta-row .qty span{min-width:30px;text-align:center;font-weight:800}
+.pdp .info .perks-inline{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;color:var(--muted);font-size:13px}
+.pdp .info .perks-inline i{color:var(--txt);margin-right:6px}
+.pdp .pdp-more{max-width:var(--max);margin:0 auto;padding:34px 20px 10px}
+.pdp .pdp-more h2{margin:0 0 16px;font-size:clamp(22px,2.6vw,30px);text-transform:uppercase;font-weight:900}
+.pdp .pdp-more .grid{grid-template-columns:repeat(4,1fr)}
+.pdp .pdp-more .head{margin-bottom:16px}
+@media(max-width:900px){
+  .pdp .pdp-hero{grid-template-columns:1fr;gap:22px}
+  .pdp .pdp-more .grid{grid-template-columns:repeat(2,1fr)}
+}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;height:70px}
+.logo{display:flex;align-items:center;gap:10px;flex:none}
+.logo img{height:40px;width:40px;object-fit:cover;border-radius:8px}
+.logo b{font-size:18px;letter-spacing:.05em;font-weight:900;white-space:nowrap}
+.logo b i{color:var(--txt);font-style:normal}
+nav.main{display:flex;gap:9px;margin-left:4px;font-size:11.5px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;flex:none}
+nav.main a{color:var(--muted);padding:6px 0;border-bottom:2px solid transparent;transition:.15s}
+nav.main a:hover,nav.main a.on{color:var(--txt);border-color:var(--acc)}
+.spacer{flex:1}
+.search{display:flex;align-items:center;gap:8px;background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:0 12px;height:40px;flex:1 1 170px;min-width:130px;max-width:240px}
+.search input{background:none;border:0;outline:none;color:var(--txt);width:100%}
+.search input::placeholder{color:#8a8a8a}
+.iconbtn{position:relative;background:var(--panel-2);border:1px solid var(--line);color:var(--txt);height:40px;min-width:40px;border-radius:999px;display:grid;place-items:center;padding:0 10px;font-weight:700;font-size:12.5px;white-space:nowrap;flex:none}
+.iconbtn:hover{border-color:#c9c9c9}
+.badge{position:absolute;top:-6px;right:-6px;background:var(--acc);color:var(--acc-ink);font-size:11px;font-weight:900;min-width:19px;height:19px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
+.catbar{display:flex;gap:8px;overflow-x:auto;padding:0 0 14px;scrollbar-width:none}
+.catbar::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:8px 14px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.04em;white-space:nowrap;transition:.15s}
+.chip:hover{color:var(--txt);border-color:#c9c9c9}
+.chip.on{background:var(--txt);color:var(--acc-ink);border-color:var(--txt)}
+.mobmenu{display:none}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(1000px 420px at 78% 10%,rgba(0,0,0,.06),transparent 60%),radial-gradient(700px 380px at 10% 90%,rgba(0,0,0,.035),transparent 60%)}
+.hero{min-height:420px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:56px}
+/* --- driphome menü --- */
+.mega{position:relative;display:flex;align-items:center;flex:none}
+.mega>a{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.mega>a .fa-tag{color:var(--acc);font-size:10px;margin-right:4px}
+.mega>a::after{content:'\f078';font-family:'Font Awesome 6 Free';font-weight:900;font-size:8px;margin-left:3px;opacity:.55;transition:.15s}
+.mega:hover>a::after{opacity:1;transform:rotate(180deg)}
+.mega .drop{position:absolute;left:0;top:100%;pointer-events:none;min-width:230px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.14);opacity:0;visibility:hidden;transform:translateY(6px);transition:.16s;z-index:60}
+.mega:hover .drop,.mega:focus-within .drop{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.mega .drop a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:8px;border:0;border-bottom:0;font-size:12.5px;font-weight:700;letter-spacing:.05em;color:var(--muted);text-transform:uppercase;white-space:nowrap}
+.mega .drop a:hover{background:var(--panel-2);color:var(--txt)}
+.mega .drop a i{font-size:9px;opacity:.5}
+.mega .drop .all{border-top:1px solid var(--line);margin-top:6px;padding-top:6px;color:var(--txt)}
+/* --- mobil menü --- */
+.mnavbtn{display:none}
+.mnav{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.6);opacity:0;visibility:hidden;transition:.2s}
+.mnav.on{opacity:1;visibility:visible}
+.mnav .panel{position:absolute;left:0;top:0;bottom:0;width:min(86vw,360px);background:var(--panel);border-right:1px solid var(--line);padding:18px;overflow:auto;transform:translateX(-100%);transition:.22s}
+.mnav.on .panel{transform:none}
+.mnav .panel h4{margin:16px 0 8px;font-size:11px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.mnav .panel a{display:block;padding:9px 0;font-size:14px;font-weight:700;color:var(--txt);border-bottom:1px solid #ececec}
+.mnav .panel a.sub{padding-left:12px;font-weight:600;color:var(--muted);font-size:13px}
+.mnav .panel .close{position:absolute;right:14px;top:14px}
+@media(max-width:1020px){nav.main{display:none}.mnavbtn{display:grid}.bar{overflow:hidden}.logo b{display:none}}
+@media(max-width:1240px){.search{max-width:150px;min-width:100px}nav.main{font-size:10.5px;gap:8px}.logo b{font-size:16px}.logo img{height:36px;width:36px}.bar{gap:10px}}
+@media(max-width:1100px){.iconbtn{padding:0 9px;font-size:11.5px;gap:4px}.search{max-width:130px;min-width:90px;font-size:12.5px}nav.main{font-size:10px;gap:7px;letter-spacing:.01em}.mega>a .fa-tag{display:none}}
+@media(max-width:1020px){.search{max-width:170px;min-width:110px}}
+/* --- hero slider --- */
+.hero-swipe{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#f4f4f4;aspect-ratio:1/.92}
+.hero-swipe .slide{position:absolute;inset:0;opacity:0;transition:opacity .5s}
+.hero-swipe .slide.on{opacity:1}
+.hero-swipe img{width:100%;height:100%;object-fit:cover}
+.hero-swipe .dots{position:absolute;right:16px;bottom:16px;display:flex;gap:6px}
+.hero-swipe .dots button{width:9px;height:9px;border-radius:999px;border:0;background:rgba(255,255,255,.45);padding:0}
+.hero-swipe .dots button.on{background:#fff;width:22px;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
+/* --- kategori kutuları --- */
+.catcards{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.catcard{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--panel);aspect-ratio:1/1.05;display:block;transition:.18s}
+.catcard:hover{transform:translateY(-3px);border-color:#c9c9c9}
+.catcard img{width:100%;height:100%;object-fit:cover;transition:.35s}
+.catcard:hover img{transform:scale(1.05)}
+.catcard::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.85))}
+.catcard b{position:absolute;left:14px;right:14px;bottom:12px;z-index:2;font-size:13px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.catcard small{position:absolute;left:14px;bottom:32px;z-index:2;font-size:11px;color:rgba(255,255,255,.8);font-weight:700}
+/* --- sayfa başlığı --- */
+.phead{max-width:var(--max);margin:0 auto;padding:26px 20px 4px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.phead .crumb{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.phead .crumb i{font-size:9px;color:#9a9a9a}
+.phead h1{margin:0;font-size:clamp(26px,3.4vw,42px);font-weight:900;letter-spacing:-.01em;text-transform:uppercase}
+.phead p{margin:6px 0 0;color:var(--muted);font-size:14px}
+/* --- statik sayfa metni --- */
+.doc{max-width:78ch;color:#2b2b2b;line-height:1.85;font-size:15px}
+.doc h3{margin:26px 0 8px;color:var(--txt);font-size:16px;letter-spacing:.02em;text-transform:uppercase}
+.doc p{margin:0 0 12px}
+.doc b{color:var(--txt)}
+.doc ul{margin:0 0 14px;padding-left:20px}
+.doc li{margin-bottom:6px}
+/* --- iletişim formu --- */
+.cform{max-width:640px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cform .full{grid-column:1/-1}
+.cform label{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.cform input,.cform textarea{width:100%;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:12px 14px;outline:none}
+.cform input:focus,.cform textarea:focus{border-color:#b0b0b0}
+.cform textarea{min-height:120px;resize:vertical}
+.cform .chk{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--muted)}
+/* --- SSS --- */
+.faq{max-width:820px;display:flex;flex-direction:column;gap:10px}
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 16px}
+.faq summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'\2b';font-family:'Font Awesome 6 Free';font-weight:900;font-size:12px;color:var(--muted)}
+.faq details[open] summary::after{content:'\f068'}
+.faq p{margin:0 0 16px;color:var(--muted);line-height:1.75;font-size:14.5px}
+/* --- marka şeridi --- */
+.brands{display:flex;gap:10px;flex-wrap:wrap}
+.brands a{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:10px 18px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);transition:.15s}
+.brands a:hover{color:var(--txt);border-color:#b0b0b0}
+/* --- sıralama seçenekleri --- */
+.toolbar .chips{display:flex;gap:8px;overflow-x:auto;padding:0;scrollbar-width:none}
+.toolbar .chips::-webkit-scrollbar{display:none}
+/* --- modal / çekmece --- */
+@media(max-width:1100px){.catcards{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:700px){.catcards{grid-template-columns:repeat(2,1fr)}.cform{grid-template-columns:1fr}}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);border:1px solid rgba(0,0,0,.25);border-radius:999px;padding:6px 12px;margin-bottom:18px}
+.hero h1{font-size:clamp(38px,5.4vw,72px);line-height:.95;margin:0 0 18px;letter-spacing:-.02em;font-weight:900;text-transform:uppercase}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p{color:var(--muted);font-size:16.5px;max-width:46ch;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:999px;font-weight:800;font-size:14px;letter-spacing:.04em;border:1px solid transparent;transition:.15s}
+.btn.pri{background:var(--acc);color:var(--acc-ink)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.gho{background:transparent;color:var(--txt);border-color:#cfcfcf}
+.btn.gho:hover{border-color:var(--txt)}
+.btn.sm{height:38px;padding:0 16px;font-size:13px}
+.btn.block{width:100%}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.hero-visual{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#f4f4f4;aspect-ratio:1/.92}
+.hero-visual img{width:100%;height:100%;object-fit:cover}
+.hero-visual .tag{position:absolute;left:16px;bottom:16px;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);color:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:800;font-size:13px}
+.hero-visual .tag span{display:block;color:rgba(255,255,255,.75);font-weight:600;font-size:12px;margin-top:2px}
+.float{position:absolute;right:16px;top:16px;background:var(--acc);color:var(--acc-ink);border-radius:12px;padding:8px 12px;font-weight:900;font-size:13px;transform:rotate(3deg)}
+
+/* ---------- avantajlar ---------- */
+.perks{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.perk{background:var(--bg);padding:20px}
+.perk b{display:block;font-size:14px;margin-bottom:3px}
+.perk span{color:var(--muted);font-size:13px}
+
+/* ---------- bölümler ---------- */
+section.block{padding:54px 0}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.head h2{margin:0;font-size:clamp(24px,3vw,34px);letter-spacing:-.01em;text-transform:uppercase;font-weight:900}
+.head p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.head a{color:var(--acc);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+
+/* ---------- ürün grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 18px}
+.card{background:transparent;border:0;border-radius:0;overflow:visible;display:flex;flex-direction:column;cursor:pointer}
+.card .thumb{position:relative;aspect-ratio:1/1;background:#fff;overflow:hidden}
+.card .thumb img{width:100%;height:100%;object-fit:contain;transition:.35s}
+.card:hover .thumb img{transform:scale(1.03)}
+.card .disc{position:absolute;left:0;bottom:0;top:auto;background:#0a0a0a;color:#fff;font-size:13px;font-weight:900;line-height:1;padding:5px 7px;border-radius:0;letter-spacing:0}
+.card .out{position:absolute;right:10px;top:10px;background:rgba(0,0,0,.8);color:#fff;font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;border:1px solid #b5b5b5}
+.card .body{padding:12px 0 0;display:flex;flex-direction:column;gap:2px;flex:1}
+.card .brand{font-size:15px;font-weight:900;letter-spacing:0;color:#0a0a0a;text-transform:uppercase;line-height:1.2}
+.card .name{font-size:15px;font-weight:400;line-height:1.3;color:#2b2b2b}
+.card .sizes{display:none}
+.card .price{margin-top:8px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.card .price s{color:#a0a0a0;font-size:15px;font-weight:500;order:1}
+.card .price b{font-size:19px;font-weight:900;color:#0a0a0a;order:2}
+.card .add{display:none}
+
+/* ---------- filtre çubuğu ---------- */
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:20px}
+.toolbar select{background:var(--panel-2);border:1px solid var(--line);color:var(--txt);height:42px;border-radius:10px;padding:0 12px}
+.count{color:var(--muted);font-size:13px}
+
+/* ---------- marka şeridi ---------- */
+.brands{display:flex;gap:12px;flex-wrap:wrap}
+.brands span{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:10px 18px;font-weight:800;letter-spacing:.1em;font-size:12.5px;color:#2b2b2b;transition:background .22s var(--ease),color .22s var(--ease),border-color .22s var(--ease),transform .2s var(--ease-back),box-shadow .22s var(--ease)}
+.brands span:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.1);border-color:var(--txt);color:var(--txt)}
+
+/* ---------- yorumlar ---------- */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.review{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.review .stars{color:var(--acc);letter-spacing:2px;font-size:13px}
+.review p{margin:10px 0 14px;font-size:14.5px}
+.review b{font-size:13px}
+.review small{display:block;color:var(--muted)}
+
+/* ---------- bülten ---------- */
+.news{background:linear-gradient(120deg,#f2f2f2,#f7f7f7);border:1px solid var(--line);border-radius:22px;padding:34px;display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
+.news h3{margin:0 0 8px;font-size:26px;text-transform:uppercase;letter-spacing:-.01em}
+.news p{margin:0;color:var(--muted)}
+.news form{display:flex;gap:10px}
+.news input{flex:1;height:48px;border-radius:999px;border:1px solid var(--line);background:var(--panel-2);color:var(--txt);padding:0 18px;outline:none}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:44px 0 26px;margin-top:20px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+.fgrid h4{margin:0 0 12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.fgrid a{display:block;color:#2b2b2b;font-size:14px;padding:4px 0}
+.fgrid a:hover{color:var(--acc)}
+.fgrid p{color:var(--muted);font-size:13.5px;max-width:34ch}
+.copy{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);color:#8a8a8a;font-size:12.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* ---------- çekmece / modal ---------- */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:60;opacity:0;pointer-events:none;transition:.2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(430px,100%);background:var(--panel);border-left:1px solid var(--line);z-index:70;display:flex;flex-direction:column;transform:translateX(102%);transition:.25s ease}
+.drawer.on{transform:none}
+.drawer .dhead{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
+.drawer .dhead h3{margin:0;font-size:16px;letter-spacing:.08em;text-transform:uppercase}
+.dclose{background:none;border:0;color:var(--muted);font-size:22px;line-height:1}
+.dbody{flex:1;overflow:auto;padding:16px 20px}
+.dfoot{padding:18px 20px;border-top:1px solid var(--line);background:#f7f7f7}
+.line{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.line img{width:64px;height:64px;border-radius:10px;object-fit:cover;background:#f0f0f0}
+.line .info{flex:1;min-width:0}
+.line .info b{display:block;font-size:13.5px}
+.line .info small{color:var(--muted);font-size:12px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;margin-top:6px}
+.qty button{width:28px;height:28px;background:none;border:0;color:var(--txt);font-size:15px}
+.qty span{min-width:26px;text-align:center;font-size:13px;font-weight:700}
+.rm{background:none;border:0;color:#8a8a8a;font-size:12px;padding:0;margin-left:10px}
+.rm:hover{color:var(--danger)}
+.sumrow{display:flex;justify-content:space-between;font-size:14px;padding:4px 0;color:#2b2b2b}
+.sumrow.total{font-size:18px;font-weight:900;color:var(--txt);padding-top:10px}
+.empty{text-align:center;color:var(--muted);padding:40px 10px;font-size:14px}
+
+.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:.2s}
+.modal.on{opacity:1;pointer-events:auto}
+.modal .box{width:min(880px,100%);max-height:92vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;position:relative}
+.modal .box.narrow{width:min(460px,100%)}
+.mclose{position:absolute;top:12px;right:14px;background:#f0f0f0;border:1px solid var(--line);color:var(--txt);width:36px;height:36px;border-radius:999px;font-size:18px;z-index:2}
+.pdetail{display:grid;grid-template-columns:1fr 1fr}
+.pdetail .pimg{background:#f0f0f0}
+.pdetail .pimg img{width:100%;height:100%;object-fit:cover;min-height:360px}
+.pdetail .pinfo{padding:28px}
+.pdetail h3{margin:6px 0 10px;font-size:24px;line-height:1.15}
+.pdetail .pprice{font-size:24px;font-weight:900;margin:12px 0}
+.pdetail .pprice s{color:#8a8a8a;font-size:15px;font-weight:600;margin-left:8px}
+.pdetail .desc{color:var(--muted);font-size:14px;margin:0 0 18px}
+.sizesel{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 18px}
+.sizesel button{min-width:46px;height:42px;border-radius:10px;border:1px solid #cfcfcf;background:#efefef;color:var(--txt);font-weight:700}
+.sizesel button.on{background:var(--txt);color:var(--acc-ink);border-color:var(--txt)}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.field input,.field select,.field textarea{height:46px;border-radius:10px;border:1px solid var(--line);background:var(--panel-2);color:var(--txt);padding:0 14px;outline:none}
+.field textarea{height:80px;padding:12px 14px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#b5b5b5}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;background:none;border:0;color:var(--muted);padding:16px;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;border-bottom:2px solid transparent}
+.tabs button.on{color:var(--txt);border-color:var(--acc)}
+.formpad{padding:22px}
+.msg{font-size:13px;border-radius:10px;padding:10px 12px;margin-bottom:12px}
+.msg.err{background:rgba(217,48,48,.08);color:#a01818;border:1px solid rgba(217,48,48,.3)}
+.msg.ok{background:rgba(0,0,0,.04);color:#ffffff;border:1px solid rgba(0,0,0,.18)}
+.hint{color:var(--muted);font-size:12.5px}
+.acct{display:grid;grid-template-columns:200px 1fr;min-height:420px}
+.acct .side{border-right:1px solid var(--line);padding:18px 12px}
+.acct .side button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--muted);padding:10px 12px;border-radius:10px;font-weight:700;font-size:14px}
+.acct .side button.on,.acct .side button:hover{background:#ededed;color:var(--txt)}
+.acct .pane{padding:22px;max-height:70vh;overflow:auto}
+.order{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.order .oh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.order .oh b{font-size:14px}
+.status{font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(0,0,0,.07);color:var(--acc);letter-spacing:.06em}
+.order .oi{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.order .oi img{width:44px;height:44px;border-radius:8px;object-fit:cover}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.co-sum{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--txt);color:var(--acc-ink);font-weight:800;font-size:13.5px;padding:12px 18px;border-radius:999px;z-index:100;opacity:0;pointer-events:none;transition:.22s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:1020px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .perks{grid-template-columns:repeat(2,1fr)}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .reviews{grid-template-columns:1fr 1fr}
+  .news{grid-template-columns:1fr}
+  nav.main,.search{display:none}
+  .hero .wrap{grid-template-columns:1fr;padding-top:34px;padding-bottom:34px}
+  .hero-visual{aspect-ratio:16/11}
+}
+@media(max-width:700px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .reviews{grid-template-columns:1fr}
+  .pdetail{grid-template-columns:1fr}
+  .acct{grid-template-columns:1fr}
+  .acct .side{border-right:0;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow:auto}
+  .steps{grid-template-columns:1fr}
+  .news form{flex-direction:column}
+  .head{flex-direction:column;align-items:flex-start}
+}
+
+/* ================= geçiş animasyonları ================= */
+:root{
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --ease-back:cubic-bezier(.34,1.4,.64,1);
+  --dur:.22s;
+}
+a,button,summary,input,select,textarea,label,
+.iconbtn,.btn,.chip,.card,.catcard,.brandpill,.pdp .thumbs button,
+.mega>a,.mega .drop a,.drop,.mnav .panel a,.acc .side button,
+.hero-swipe .slide,.hero-swipe .dots button,.drawer,.modal,.sheet{
+  transition-timing-function:var(--ease);
+}
+
+/* butonlar */
+.btn{transition:background .22s var(--ease),color .22s var(--ease),border-color .22s var(--ease),transform .18s var(--ease-back),box-shadow .22s var(--ease),filter .22s var(--ease)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.btn:active{transform:translateY(0) scale(.97);box-shadow:none;transition-duration:.06s}
+.btn.pri:hover{filter:brightness(1.12)}
+.btn.gho:hover{background:var(--panel-2)}
+
+.iconbtn{transition:background .22s var(--ease),border-color .22s var(--ease),color .22s var(--ease),transform .18s var(--ease-back),box-shadow .22s var(--ease)}
+.iconbtn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.1);background:#fff;border-color:#bfbfbf}
+.iconbtn:active{transform:translateY(0) scale(.94);transition-duration:.06s}
+.iconbtn .fa-solid,.iconbtn .fa-regular{transition:transform .3s var(--ease-back)}
+.iconbtn:hover .fa-solid,.iconbtn:hover .fa-regular{transform:scale(1.14)}
+#cartBtn:hover .fa-bag-shopping{transform:translateY(-2px) rotate(-8deg)}
+#acctBtn:hover .fa-user{transform:scale(1.14)}
+
+/* menü */
+nav.main a,.mega>a{transition:color .2s var(--ease),border-color .2s var(--ease)}
+nav.main a::after{content:'';display:block;height:2px;margin-top:4px;background:var(--txt);transform:scaleX(0);transform-origin:left;transition:transform .28s var(--ease)}
+nav.main a:hover::after,nav.main a.on::after{transform:scaleX(1)}
+.mega>a{position:relative}
+.mega>a:hover{color:var(--txt)}
+.mega>a::after{transition:transform .25s var(--ease),opacity .2s var(--ease)}
+.mega:hover>a::after{opacity:1;transform:rotate(180deg)}
+.mega .drop{transition:opacity .22s var(--ease),transform .28s var(--ease),visibility .22s}
+.mega .drop a{transition:background .18s var(--ease),color .18s var(--ease),padding-left .22s var(--ease)}
+.mega .drop a:hover{padding-left:16px}
+.mega .drop a i{transition:transform .22s var(--ease),opacity .2s var(--ease)}
+.mega .drop a:hover i{transform:translateX(4px);opacity:1}
+
+/* mobil menü */
+.mnav{transition:opacity .25s var(--ease),visibility .25s}
+.mnav .panel{transition:transform .32s var(--ease)}
+.mnav .panel a{transition:background .18s var(--ease),color .18s var(--ease),padding-left .22s var(--ease)}
+.mnav .panel a:hover{background:var(--panel-2);padding-left:10px}
+
+/* arama */
+.search{transition:border-color .22s var(--ease),background .22s var(--ease),box-shadow .22s var(--ease)}
+.search:focus-within{background:#fff;border-color:#bdbdbd;box-shadow:0 0 0 4px rgba(0,0,0,.06)}
+.search input{transition:color .2s var(--ease)}
+.search .fa-magnifying-glass{transition:transform .3s var(--ease-back)}
+.search:focus-within .fa-magnifying-glass{transform:scale(1.15)}
+
+/* kategori çipleri / filtre */
+.chip{transition:background .22s var(--ease),color .22s var(--ease),border-color .22s var(--ease),transform .18s var(--ease-back),box-shadow .22s var(--ease)}
+.chip:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,.08)}
+.chip:active{transform:translateY(0) scale(.96);transition-duration:.06s}
+.chip.on{box-shadow:0 6px 16px rgba(0,0,0,.18)}
+
+/* ürün kartı */
+.card{transition:transform .28s var(--ease)}
+.card .thumb img{transition:transform .5s var(--ease),opacity .3s var(--ease)}
+.card .thumb::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 80%,rgba(0,0,0,.07),transparent 65%);opacity:0;transition:opacity .35s var(--ease);pointer-events:none}
+.card:hover .thumb::after{opacity:1}
+.card:hover{transform:translateY(-4px)}
+.card:hover .thumb img{transform:scale(1.05)}
+.card .brand,.card .name,.card .price b,.card .price s{transition:color .22s var(--ease)}
+.card:hover .name{color:#000}
+.card:hover .price b{transform:translateX(2px)}
+.card .price b{transition:color .22s var(--ease),transform .25s var(--ease)}
+.card .disc{transition:transform .28s var(--ease-back),background .22s var(--ease)}
+.card:hover .disc{transform:translateY(-2px) scale(1.04)}
+.card .out{transition:transform .28s var(--ease-back)}
+.card:hover .out{transform:translateY(-2px)}
+
+/* kategori kutuları */
+.catcard{transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.catcard:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(0,0,0,.16)}
+.catcard img{transition:transform .55s var(--ease),filter .3s var(--ease)}
+.catcard:hover img{transform:scale(1.07);filter:brightness(.92)}
+.catcard b,.catcard small{transition:transform .28s var(--ease)}
+.catcard:hover b{transform:translateX(3px)}
+
+/* marka kutuları */
+.brandpill,.brands a{transition:background .22s var(--ease),color .22s var(--ease),border-color .22s var(--ease),transform .2s var(--ease-back),box-shadow .22s var(--ease)}
+.brandpill:hover,.brands a:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.1);border-color:var(--txt);color:var(--txt)}
+
+/* ürün sayfası */
+.pdp .thumbs button{transition:border-color .22s var(--ease),transform .2s var(--ease-back),opacity .22s var(--ease)}
+.pdp .thumbs button:hover{transform:translateY(-2px);border-color:#bdbdbd;opacity:.95}
+.pdp .gallery .nav,.pdp .gallery .fav,.pdp .gallery .count{transition:transform .2s var(--ease-back),background .22s var(--ease),opacity .22s var(--ease)}
+.pdp .gallery .nav:hover{transform:scale(1.08)}
+.pdp .gallery .fav:hover{transform:scale(1.1)}
+.pdp .gallery .fav.on{animation:pop .35s var(--ease-back)}
+.pdp .info .cta-row .qty button{transition:background .2s var(--ease),transform .16s var(--ease-back),color .2s var(--ease)}
+.pdp .info .cta-row .qty button:hover{background:var(--panel-2);transform:scale(1.08)}
+.pdp .info .cta-row .qty button:active{transform:scale(.92);transition-duration:.05s}
+.pdp .info .cta-row .btn{transition:background .22s var(--ease),color .22s var(--ease),border-color .22s var(--ease),transform .18s var(--ease-back),box-shadow .22s var(--ease)}
+.pdp .info .cta-row .btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.14)}
+.pdp .info .cta-row .btn:active{transform:translateY(0) scale(.98)}
+.sizes button,.sizebtn{transition:background .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease),transform .16s var(--ease-back)}
+.sizes button:hover,.sizebtn:hover{transform:translateY(-2px);border-color:var(--txt)}
+.sizes button.on,.sizebtn.on{transform:translateY(-1px);box-shadow:0 6px 14px rgba(0,0,0,.15)}
+.pdp-more .card{animation:fadeUp .45s var(--ease) both}
+
+/* sepet çekmecesi */
+.drawer{transition:transform .34s var(--ease)}
+.overlay{transition:opacity .28s var(--ease),visibility .28s}
+.line{transition:background .2s var(--ease)}
+.line:hover{background:var(--panel)}
+.line .qty button,.line button{transition:background .18s var(--ease),transform .16s var(--ease-back),color .18s var(--ease)}
+.line .qty button:hover{background:var(--panel-2);transform:scale(1.1)}
+.line .qty button:active{transform:scale(.9);transition-duration:.05s}
+.dclose{transition:transform .25s var(--ease-back),color .2s var(--ease),background .2s var(--ease);border-radius:50%;width:34px;height:34px;display:grid;place-items:center}
+.dclose:hover{transform:rotate(90deg);color:var(--txt);background:var(--panel-2)}
+
+/* modallar */
+.modal,.sheet{transition:transform .3s var(--ease),opacity .25s var(--ease)}
+.modal input,.modal select,.sheet input,.sheet select,.modal textarea{transition:border-color .2s var(--ease),box-shadow .2s var(--ease),background .2s var(--ease)}
+.modal input:focus,.modal select:focus,.sheet input:focus,.sheet select:focus{outline:0;border-color:var(--txt);box-shadow:0 0 0 3px rgba(0,0,0,.07)}
+.tabs button{transition:color .2s var(--ease),border-color .2s var(--ease),background .2s var(--ease)}
+.tabs button:hover{color:var(--txt);background:var(--panel)}
+.acct .side button{transition:background .2s var(--ease),color .2s var(--ease),padding-left .22s var(--ease)}
+.acct .side button:hover{padding-left:14px}
+
+/* SSS */
+.faq summary{transition:color .2s var(--ease),padding-left .22s var(--ease)}
+.faq summary:hover{color:#000;padding-left:6px}
+.faq summary::after{transition:transform .3s var(--ease),color .2s var(--ease)}
+.faq summary:hover::after{color:var(--txt)}
+.faq details[open] summary::after{transform:rotate(180deg)}
+
+/* hero slider */
+.hero-swipe .slide{transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.hero-swipe .dots button{transition:background .25s var(--ease),transform .25s var(--ease-back),width .25s var(--ease)}
+.hero-swipe .dots button:hover{transform:scale(1.25)}
+
+/* toast */
+.toast{transition:transform .3s var(--ease),opacity .25s var(--ease)}
+
+/* footer linkleri */
+footer a{transition:color .2s var(--ease),padding-left .22s var(--ease)}
+footer a:hover{color:#fff;padding-left:4px}
+
+/* sayfa geçişi */
+#app.anim{animation:pageIn .42s var(--ease) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.stagger>*{animation:fadeUp .5s var(--ease) backwards}
+.stagger>*:nth-child(1){animation-delay:.02s}
+.stagger>*:nth-child(2){animation-delay:.06s}
+.stagger>*:nth-child(3){animation-delay:.1s}
+.stagger>*:nth-child(4){animation-delay:.14s}
+.stagger>*:nth-child(5){animation-delay:.18s}
+.stagger>*:nth-child(6){animation-delay:.22s}
+.stagger>*:nth-child(7){animation-delay:.26s}
+.stagger>*:nth-child(8){animation-delay:.3s}
+.stagger>*:nth-child(n+9){animation-delay:.34s}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.35)}100%{transform:scale(1)}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-delay:0s !important;transition-duration:.001ms !important}
+}
+
+
+/* Google ile giriş */
+.or{display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.or::before,.or::after{content:'';flex:1;height:1px;background:var(--line)}
+.gbtn{gap:10px}
+.gbtn .fa-google{font-size:15px}
+
+</style>
+</head>
+<body>
+
+<div class="marquee"><div class="marquee-track" id="marquee"></div></div>
+
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <a class="logo" href="#/" data-nav="home">
+        <img src="assets/logo.png" alt="DripHolmes logosu">
+        <b>DRIP<i>HOLMES</i></b>
+      </a>
+      <nav class="main" id="mainnav"></nav>
+      <button class="iconbtn mnavbtn" id="mnavBtn" aria-label="Menü"><i class="fa-solid fa-bars"></i></button>
+      <div class="spacer"></div>
+      <div class="search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="q" type="search" placeholder="Ürün veya marka ara…" autocomplete="off">
+      </div>
+      <button class="iconbtn" id="acctBtn" title="Hesabım"><i class="fa-regular fa-user"></i><span id="acctLbl">Hesabım</span></button>
+      <button class="iconbtn" id="cartBtn" title="Sepetim"><i class="fa-solid fa-bag-shopping"></i><span>Sepet</span>
+        <span class="badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="logo" href="#/" style="margin-bottom:12px">
+          <img src="assets/logo.png" alt="" style="height:46px;width:46px">
+          <b>DRIP<i>HOLMES</i></b>
+        </a>
+        <p>Drip giyim ve streetwear mağazası. Hoodie'den tech fleece'e, ayakkabıdan aksesuara; her parça tek tek kontrol edilir, aynı gün kargoya verilir.</p>
+      </div>
+      <div>
+        <h4><i class="fa-solid fa-layer-group"></i>Kategoriler</h4>
+        <a href="#/shop?cat=Hoodie">Hoodie</a>
+        <a href="#/shop?cat=Sweatshirt">Sweatshirt</a>
+        <a href="#/shop?cat=Eşofman Altı">Eşofman Altı</a>
+        <a href="#/shop?cat=Ayakkabı">Ayakkabı</a>
+        <a href="#/shop">Tüm Ürünler</a>
+      </div>
+      <div>
+        <h4><i class="fa-solid fa-user"></i>Hesabım</h4>
+        <a href="#/account" data-open="login"><i class="fa-solid fa-right-to-bracket"></i> Giriş Yap</a>
+        <a href="#/account" data-open="register"><i class="fa-solid fa-user-plus"></i> Kayıt Ol</a>
+        <a href="#/account" data-open="orders"><i class="fa-solid fa-box"></i> Siparişlerim</a>
+        <a href="#/track"><i class="fa-solid fa-truck-fast"></i> Sipariş Takibi</a>
+      </div>
+      <div>
+        <h4><i class="fa-solid fa-circle-question"></i>Yardım</h4>
+        <a href="#/sayfa/hakkimizda">Hakkımızda</a>
+        <a href="#/sayfa/mesafeli">Mesafeli Satış Sözleşmesi</a>
+        <a href="#/sayfa/iade">Teslimat ve Değişim Şartları</a>
+        <a href="#/sayfa/kvkk">KVKK Aydınlatma Metni</a>
+        <a href="#/sayfa/sss">S.S.S</a>
+        <a href="#/sayfa/iletisim">İletişim</a>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 DripHolmes — Tüm hakları saklıdır.</span>
+      <span>256 bit SSL • Aynı gün kargo • 14 gün iade</span>
+    </div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+
+<aside class="drawer" id="cartDrawer">
+  <div class="dhead">
+    <h3><i class="fa-solid fa-bag-shopping" style="color:var(--acc);margin-right:8px"></i>Sepetim</h3>
+    <button class="dclose" data-close="cart"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="dbody" id="cartBody"></div>
+  <div class="dfoot" id="cartFoot"></div>
+</aside>
+
+<div class="modal" id="modal">
+  <div class="box" id="modalBox"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   DripHolmes — tek dosyalık mağaza
+   - Gerçek kayıt/giriş: şifreler PBKDF2-SHA256 (120k tur) + rastgele tuz ile hash'lenir
+   - Veriler tarayıcının localStorage'ında tutulur
+   ========================================================= */
+
+/* ---------- yardımcılar ---------- */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const money = n => new Intl.NumberFormat('tr-TR', {style:'currency', currency:'TRY', maximumFractionDigits:2}).format(n);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = p => p + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2,6).toUpperCase();
+
+/* ---------- ürün görseli: yerel SVG posteri (harici görsel yok) ---------- */
+function productImage(name, c1, c2, kind='tshirt'){
+  const initials = name.split(' ').slice(0,3).map(w=>w[0]).join('').toUpperCase();
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/>
+      </linearGradient>
+      <radialGradient id="v" cx=".5" cy=".35" r=".8">
+        <stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity=".45"/>
+      </radialGradient>
+    </defs>
+    <rect width="800" height="800" fill="#141414"/>
+    <rect x="60" y="60" width="680" height="680" rx="40" fill="url(#g)"/>
+    <rect x="60" y="60" width="680" height="680" rx="40" fill="url(#v)"/>
+    <text x="90" y="140" font-family="Arial Black,Arial" font-size="34" font-weight="900" fill="#ffffff" fill-opacity=".85" letter-spacing="4">DRIPHOLMES</text>
+    <text x="400" y="470" text-anchor="middle" font-family="Arial Black,Arial" font-size="260" font-weight="900" fill="#ffffff" fill-opacity=".92">${initials}</text>
+    <text x="90" y="690" font-family="Arial" font-size="26" font-weight="700" fill="#ffffff" fill-opacity=".7" letter-spacing="6">${kind.toUpperCase()}</text>
+    <rect x="60" y="60" width="680" height="680" rx="40" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="3"/>
+  </svg>`;
+  return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+}
+
+/* ---------- ürün kataloğu ---------- */
+const CATALOG = [
+  {id:'dh-001', slug:"nocta-tech-fleece-jogger-1", brand:"NIKE", name:"Nocta Tech Fleece Jogger", cat:"Eşofman Altı", price:990, old:1400, sizes:["S", "M", "L", "XL", "XXL"], stock:{"S": 2, "M": 1, "L": 1, "XL": 1, "XXL": 0}, c:['#1c1c1c','#000000'], k:'jogger', images:["assets/p-nocta-tech-fleece-jogger-1-1.webp"], cats:["esofman-alti"], desc:"Nocta Tech Fleece Jogger. NIKE ürünü."},
+  {id:'dh-002', slug:"5th-gen-tech-fleece-jogger-1", brand:"NIKE", name:"5th Gen. Tech Fleece Jogger", cat:"Eşofman Altı", price:990, old:1700, sizes:["S", "M", "L", "XL", "XXL"], stock:{"S": 1, "M": 2, "L": 1, "XL": 1, "XXL": 1}, c:['#1c1c1c','#000000'], k:'jogger', images:["assets/p-5th-gen-tech-fleece-jogger-1-1.webp"], cats:["esofman-alti"], desc:"5th Gen. Tech Fleece Jogger, son teknolojiye sahip konforlu ve şık bir seçenektir. Hafif Tech Fleece malzemesi ve double face kumaş mükemmel ısı dengelemesi sağlarken, rahat ve şık bir görünüm sunar. Eşofmanın modern kesimi, spor giyimde şıklığı ön plana\u2026"},
+  {id:'dh-003', slug:"corteiz-alcatraz-jogger", brand:"CORTEIZ", name:"Corteiz Alcatraz Jogger", cat:"Eşofman Altı", price:790, old:1100, sizes:["S", "M", "L", "XL", "XXL"], stock:{"S": 1, "M": 0, "L": 0, "XL": 0, "XXL": 0}, c:['#1c1c1c','#000000'], k:'jogger', images:["assets/p-corteiz-alcatraz-jogger-1.webp", "assets/p-corteiz-alcatraz-jogger-2.webp"], cats:["esofman-alti"], desc:"Corteiz Alcatraz Jogger. CORTEIZ ürünü."},
+  {id:'dh-004', slug:"polo-baggy-tracksuit-gray", brand:"POLO RALPH LAUREN", name:"Ralph Lauren Baggy Jogger Gray", cat:"Eşofman Altı", price:590, old:900, sizes:["S", "M", "L", "XL", "XXL"], stock:{"M": 1, "S": 0, "L": 0, "XL": 1, "XXL": 1}, c:['#1c1c1c','#000000'], k:'jogger', images:["assets/p-polo-baggy-tracksuit-gray-1.webp"], cats:["esofman-alti"], desc:"Ralph Lauren Baggy Jogger Gray. POLO RALPH LAUREN ürünü."},
+  {id:'dh-005', slug:"polo-baggy-tracksuit-black", brand:"POLO RALPH LAUREN", name:"Ralph Lauren Baggy Jogger Black", cat:"Eşofman Altı", price:590, old:900, sizes:["S", "M", "L", "XL", "XXL"], stock:{"M": 2, "S": 0, "L": 0, "XL": 0, "XXL": 0}, c:['#1c1c1c','#000000'], k:'jogger', images:["assets/p-polo-baggy-tracksuit-black-1.webp"], cats:["esofman-alti"], desc:"Ralph Lauren Baggy Jogger Black. POLO RALPH LAUREN ürünü."},
+  {id:'dh-006', slug:"5th-gen-tech-fleece-jogger", brand:"NIKE", name:"5th Gen. Tech Fleece Jogger", cat:"Eşofman Altı", price:890, old:1100, sizes:["S", "M", "L", "XL", "XXL"], stock:{"S": 0, "M": 0, "L": 0, "XL": 0, "XXL": 0}, c:['#1c1c1c','#000000'], k:'jogger', images:["assets/p-5th-gen-tech-fleece-jogger-1.webp"], cats:["esofman-alti"], desc:"5th Gen. Tech Fleece Jogger. NIKE ürünü."},
+  {id:'dh-007', slug:"5th-gen-syna-x-nike-tech-flecee-jogger", brand:"NIKE", name:"5th Gen. Syna x Nike Tech Flecee Jogger", cat:"Eşofman Altı", price:890, old:1100, sizes:["S", "M", "L", "XL", "XXL"], stock:{"S": 0, "M": 0, "L": 0, "XL": 0, "XXL": 0}, c:['#1c1c1c','#000000'], k:'jogger', images:["assets/p-5th-gen-syna-x-nike-tech-flecee-jogger-1.webp"], cats:["esofman-alti"], desc:"5th Gen. Syna x Nike Tech Fleece Jogger , Syna World'un özgün streetwear tarzını Nike'ın modern Tech Fleece tasarım anlayışıyla buluşturan özel bir eşofman altıdır. Hafif ve yumuşak Tech Fleece kumaş yapısı gün boyu konfor sunarken, sportif ve modern\u2026"},
+  {id:'dh-008', slug:"nocta-tech-fleece-jogger", brand:"NIKE", name:"Nocta Tech Fleece Jogger", cat:"Eşofman Altı", price:890, old:1100, sizes:["S", "M", "L", "XL", "XXL"], stock:{"S": 0, "M": 0, "L": 0, "XL": 0, "XXL": 0}, c:['#1c1c1c','#000000'], k:'jogger', images:["assets/p-nocta-tech-fleece-jogger-1.webp", "assets/p-nocta-tech-fleece-jogger-2.webp"], cats:["esofman-alti"], desc:"Nocta Tech Fleece Jogger, Nike'ın performans teknolojisi ile NOCTA'nın modern sokak stilini bir araya getiren premium bir eşofman altıdır. Hafif ve sıcak tutan Tech Fleece kumaş yapısı , yumuşak dokusu sayesinde gün boyu konfor sunarken, iç kısmındaki\u2026"},
+  {id:'dh-009', slug:"corteiz-woosh-baggy-jooger", brand:"CORTEIZ", name:"Corteiz Woosh Baggy Jooger", cat:"Eşofman Altı", price:690, old:1000, sizes:["XS", "S", "M", "L", "XL", "XXL"], stock:{"XS": 0, "S": 0, "M": 0, "L": 0, "XL": 0, "XXL": 0}, c:['#1c1c1c','#000000'], k:'jogger', images:["assets/p-corteiz-woosh-baggy-jooger-1.webp", "assets/p-corteiz-woosh-baggy-jooger-2.webp"], cats:["esofman-alti"], desc:"Corteiz Woosh Baggy Jooger. CORTEIZ ürünü."},
+  {id:'dh-010', slug:"dsquared2-jean", brand:"DSQUARED2", name:"Dsquared2 Jean", cat:"Pantolon", price:890, old:1700, sizes:["S", "M", "L", "XL", "XXL"], stock:{"S": 0, "M": 0, "L": 0, "XL": 0, "XXL": 0}, c:['#1c1c1c','#000000'], k:'jeans', images:["assets/p-dsquared2-jean-1.webp", "assets/p-dsquared2-jean-2.webp"], cats:["pantolon"], desc:"Dsquared2 Jean, mükemmel kalite ve şıklığı bir araya getirerek sıradışı tasarımlarıyla öne çıkan bir markanın imzasını taşıyor."},
+  {id:'dh-011', slug:"air-jordan-4-pure-money", brand:"NIKE", name:"Air Jordan 4 \\\"Pure Money\\\"", cat:"Ayakkabı", price:2790, old:3500, sizes:["36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46"], stock:{"36": 0, "37": 0, "38": 0, "39": 0, "40": 0, "41": 0, "42": 0, "43": 0, "44": 0, "45": 0, "46": 0}, c:['#1c1c1c','#000000'], k:'sneaker', images:["assets/p-air-jordan-4-pure-money-1.webp", "assets/p-air-jordan-4-pure-money-2.webp", "assets/p-air-jordan-4-pure-money-3.webp", "assets/p-air-jordan-4-pure-money-4.webp"], cats:["ayakkabi"], desc:"Dar kalıptır, bir beden büyük tercih edebilirsiniz. Air Jordan 4 \"Pure Money\", metalik gümüş deliklerle vurgulanan tamamen beyaz üst kısım, bağcık uçları ve arka topukta ve iç tabanda Jumpman logosu ile mükemmel bir yazlık spor ayakkabıdır. Ürünlerimiz\u2026"},
+  {id:'dh-012', slug:"air-max-97-triple-white", brand:"NIKE", name:"Air Max 97 \"Triple White\"", cat:"Ayakkabı", price:2690, old:3300, sizes:["36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46"], stock:{"36": 0, "37": 0, "38": 0, "39": 0, "40": 0, "41": 0, "42": 0, "43": 0, "44": 0, "45": 0, "46": 0}, c:['#1c1c1c','#000000'], k:'sneaker', images:["assets/p-air-max-97-triple-white-1.webp", "assets/p-air-max-97-triple-white-2.webp", "assets/p-air-max-97-triple-white-3.webp", "assets/p-air-max-97-triple-white-4.webp"], cats:["ayakkabi"], desc:"Dar kalıptır, bir beden büyük almanızı tavsiye ederiz. İlk kez 1997'de satışa çıkan bu ikonik model, tam boy Air birimine sahip ilk Nike ayakkabıydı. Ayrıca karakteristik dalgalı çizgiler, su dalgalarından ilham almıştır. Aslen koşu için üretilen Air Max\u2026"},
+  {id:'dh-013', slug:"air-force-1-07", brand:"NIKE", name:"Air Force 1 '07", cat:"Ayakkabı", price:1990, old:2400, sizes:["36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46"], stock:{"36": 0, "37": 0, "38": 0, "39": 0, "40": 0, "41": 0, "42": 0, "43": 0, "44": 0, "45": 0, "46": 0}, c:['#1c1c1c','#000000'], k:'sneaker', images:["assets/p-air-force-1-07-1.webp", "assets/p-air-force-1-07-2.webp", "assets/p-air-force-1-07-3.webp", "assets/p-air-force-1-07-4.webp", "assets/p-air-force-1-07-5.webp"], cats:["ayakkabi"], desc:"Normal kalıptır kendi numaranızı tercih edebilirsiniz. Air Force 1, klasik stili ve modern konforu bir araya getiriyor. İkonik tasarımı ve dayanıklı yapısıyla her adımda öne çıkıyor. Hafif ve şık Air Force 1, sneaker tutkunları için vazgeçilmez bir tercih.\u2026"},
+  {id:'dh-014', slug:"air-jordan-4-black-cat", brand:"NIKE", name:"Air Jordan 4 \\\"Black Cat\\\"", cat:"Ayakkabı", price:2790, old:3500, sizes:["36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46"], stock:{"36": 0, "37": 0, "38": 0, "39": 0, "40": 0, "41": 0, "42": 0, "43": 0, "44": 0, "45": 0, "46": 0}, c:['#1c1c1c','#000000'], k:'sneaker', images:["assets/p-air-jordan-4-black-cat-1.webp", "assets/p-air-jordan-4-black-cat-2.webp", "assets/p-air-jordan-4-black-cat-3.webp", "assets/p-air-jordan-4-black-cat-4.webp", "assets/p-air-jordan-4-black-cat-5.webp"], cats:["ayakkabi"], desc:"Dar kalıptır, bir beden büyük tercih edebilirsiniz. Basketbol ve pop kültürü tarihinin beğeni toplayan ikonu Air Jordan IV, 32 yıllık geçmişinde çok sayıda ünlü renk grubuyla satışa sunuldu. En çok dikkat çeken renk gruplarından olan Black Cat, MJ'in takma\u2026"},
+  {id:'dh-015', slug:"calvin-klein-boxer-premium-3-piece", brand:"CALVIN KLEIN", name:"Calvin Klein Boxer Premium (3'lü)", cat:"Boxer", price:440, old:700, sizes:["M", "L", "XL"], stock:{"M": 0, "L": 0, "XL": 0}, c:['#1c1c1c','#000000'], k:'boxer', images:["assets/p-calvin-klein-boxer-premium-3-piece-1.webp"], cats:["boxer"], desc:"* %100 ORİJİNAL KALİTE * TÜRKİYE'NİN EN UYGUN FİYATLARINDAN * PAMUKLU ÜRÜN * SINIRLI STOK"},
+  {id:'dh-016', slug:"5th-gen-tech-fleece-jogger-4", brand:"NIKE", name:"5th Gen. Tech Fleece Jogger", cat:"Eşofman Altı", price:990, old:1400, sizes:["S", "M", "L", "XL", "XXL"], stock:{"S": 2, "M": 2, "L": 1, "XL": 1, "XXL": 1}, c:['#1c1c1c','#000000'], k:'jogger', images:["assets/p-5th-gen-tech-fleece-jogger-4-1.webp"], cats:["esofman-alti"], desc:"5th Gen. Tech Fleece Jogger, son teknolojiye sahip konforlu ve şık bir seçenektir. Hafif Tech Fleece malzemesi ve double face kumaş mükemmel ısı dengelemesi sağlarken, rahat ve şık bir görünüm sunar. Eşofmanın modern kesimi, spor giyimde şıklığı ön plana\u2026"},
+  {id:'dh-017', slug:"5th-gen-tech-fleece-jogger-2", brand:"NIKE", name:"5th Gen. Tech Fleece Jogger", cat:"Eşofman Altı", price:990, old:1400, sizes:["S", "M", "L", "XL", "XXL"], stock:{"S": 1, "M": 2, "L": 0, "XL": 1, "XXL": 1}, c:['#1c1c1c','#000000'], k:'jogger', images:["assets/p-5th-gen-tech-fleece-jogger-2-1.webp", "assets/p-5th-gen-tech-fleece-jogger-2-2.webp"], cats:["esofman-alti"], desc:"5th Gen. Tech Fleece Jogger, son teknolojiye sahip konforlu ve şık bir seçenektir. Hafif Tech Fleece malzemesi ve double face kumaş mükemmel ısı dengelemesi sağlarken, rahat ve şık bir görünüm sunar. Eşofmanın modern kesimi, spor giyimde şıklığı ön plana\u2026"},
+  {id:'dh-018', slug:"psg-5th-gen-tech-fleece-jogger", brand:"NIKE", name:"PSG 5th Gen. Tech Fleece Jogger", cat:"Eşofman Altı", price:990, old:1400, sizes:["S", "M", "L", "XL", "XXL"], stock:{"S": 1, "M": 2, "L": 2, "XL": 1, "XXL": 0}, c:['#1c1c1c','#000000'], k:'jogger', images:["assets/p-psg-5th-gen-tech-fleece-jogger-1.webp"], cats:["esofman-alti"], desc:"PSG 5th Gen. Tech Fleece Jogger , Paris Saint-Germain'ın ikonik futbol kültürünü Nike'ın modern Tech Fleece tasarım anlayışıyla buluşturan, sportif ve streetwear kombinler için öne çıkan bir eşofman altıdır. Yumuşak ve hafif Tech Fleece kumaş yapısı, gün\u2026"},
+  {id:'dh-019', slug:"tech-fleece-x-syna-jogger", brand:"NIKE", name:"Tech Fleece x Syna Jogger", cat:"Eşofman Altı", price:990, old:1400, sizes:["S", "M", "L", "XL", "XXL"], stock:{"S": 2, "M": 2, "L": 1, "XL": 1, "XXL": 0}, c:['#1c1c1c','#000000'], k:'jogger', images:["assets/p-tech-fleece-x-syna-jogger-1.webp"], cats:["esofman-alti"], desc:"Central Cee'nin streetwear markası Syna World bu defa çarpıcı bir işbirliğiyle karşınızda. Syna World x Nike işbirliği ile geliştirilen bu özel tasarım, modern çizgilerle ve markaya özel detaylarla süslenmiş. Syna x Nike Tech Fleece Hoodie, hem fonksiyonel\u2026"},
+  {id:'dh-020', slug:"nike-club-jogger-black", brand:"NIKE", name:"NIKE CLUB JOGGER BLACK", cat:"Eşofman Altı", price:690, old:900, sizes:["S", "M", "L", "XL"], stock:{"S": 0, "M": 0, "L": 0, "XL": 0}, c:['#1c1c1c','#000000'], k:'jogger', images:["assets/p-nike-club-jogger-black-1.webp"], cats:["esofman-alti"], desc:"NIKE CLUB JOGGER BLACK. NIKE ürünü."},
+  {id:'dh-021', slug:"nike-club-jogger-gray", brand:"NIKE", name:"NIKE CLUB JOGGER GRAY", cat:"Eşofman Altı", price:690, old:900, sizes:["S", "M", "L", "XL"], stock:{"S": 0, "M": 0, "L": 0, "XL": 0}, c:['#1c1c1c','#000000'], k:'jogger', images:["assets/p-nike-club-jogger-gray-1.webp"], cats:["esofman-alti"], desc:"NIKE CLUB JOGGER GRAY. NIKE ürünü."},
+  {id:'dh-022', slug:"psg-5th-gen-tech-fleece-tracksuit-alt-ust-takim", brand:"NIKE", name:"PSG 5th Gen. Tech Fleece Tracksuit (Alt-Üst Takım)", cat:"Eşofman Takımı", price:2190, old:3000, sizes:["S", "M", "L", "XL", "XXL"], stock:{"S": 2, "M": 2, "L": 1, "XL": 1, "XXL": 0}, c:['#1c1c1c','#000000'], k:'tracksuit', images:["assets/p-psg-5th-gen-tech-fleece-tracksuit-alt-ust-takim-1.webp"], cats:["esofman-takimi"], desc:"PSG 5th Gen. Tech Fleece Hoodie , Paris Saint-Germain'ın ikonik futbol kültürünü Nike'ın modern Tech Fleece tasarım anlayışıyla buluşturan, sportif ve streetwear stiline uygun özel bir hoodie modelidir. Yumuşak ve hafif Tech Fleece kumaş yapısı, sıcaklık\u2026"},
+  {id:'dh-023', slug:"corteiz-alcatraz-tracksuit-alt-ust-takim", brand:"CORTEIZ", name:"Corteiz Alcatraz Tracksuit (Alt-Üst Takım)", cat:"Eşofman Takımı", price:1290, old:2400, sizes:["S", "M", "L", "XL", "XXL"], stock:{"S": 1, "M": 1, "L": 0, "XL": 0, "XXL": 0}, c:['#1c1c1c','#000000'], k:'tracksuit', images:["assets/p-corteiz-alcatraz-tracksuit-alt-ust-takim-1.webp"], cats:["esofman-takimi"], desc:"Over size kalıptır, kendi bedeninizi tercih edebilirsiniz. Corteiz Alcatraz Hoodie, streetwear öncüsü Corteiz'in imzasını taşıyor. Bu hoodie, streetwear tarzını en üst seviyeye çıkarmak ve dikkatleri çekmek için tasarlandı. Markanın İkonik Logosu:\u2026"},
+  {id:'dh-024', slug:"syna-tech-fleece-tracksuit-alt-ust-takim", brand:"NIKE", name:"SYNA TECH FLEECE TRACKSUIT (Alt-Üst Takım)", cat:"Eşofman Takımı", price:1790, old:3000, sizes:["S", "M", "L", "XL", "XXL"], stock:{"S": 2, "M": 2, "L": 1, "XL": 1, "XXL": 0}, c:['#1c1c1c','#000000'], k:'tracksuit', images:["assets/p-syna-tech-fleece-tracksuit-alt-ust-takim-1.webp", "assets/p-syna-tech-fleece-tracksuit-alt-ust-takim-2.webp", "assets/p-syna-tech-fleece-tracksuit-alt-ust-takim-3.webp", "assets/p-syna-tech-fleece-tracksuit-alt-ust-takim-4.webp", "assets/p-syna-tech-fleece-tracksuit-alt-ust-takim-5.webp"], cats:["esofman-takimi"], desc:"SYNA TECH FLEECE TRACKSUIT (Alt-Üst Takım). NIKE ürünü."},
+  {id:'dh-025', slug:"nocta-tech-fleece-tracksuit", brand:"NIKE", name:"Nocta Tech Fleece Tracksuit", cat:"Eşofman Takımı", price:2190, old:3000, sizes:["S", "M", "L", "XL", "XXL"], stock:{"S": 2, "M": 1, "L": 1, "XL": 1, "XXL": 0}, c:['#1c1c1c','#000000'], k:'tracksuit', images:["assets/p-nocta-tech-fleece-tracksuit-1.webp", "assets/p-nocta-tech-fleece-tracksuit-2.webp", "assets/p-nocta-tech-fleece-tracksuit-3.webp", "assets/p-nocta-tech-fleece-tracksuit-4.webp"], cats:["esofman-takimi"], desc:"Nocta Tech Fleece Tracksuit. NIKE ürünü."},
+  {id:'dh-026', slug:"nocta-tech-fleece-hoodie-1", brand:"NIKE", name:"Nocta Tech Fleece Hoodie Tracksuit (Alt Üst Takım)", cat:"Eşofman Takımı", price:2190, old:3000, sizes:["S", "M", "L", "XL", "XXL"], stock:{"S": 0, "M": 0, "L": 0, "XL": 0, "XXL": 0}, c:['#1c1c1c','#000000'], k:'tracksuit', images:["assets/p-nocta-tech-fleece-hoodie-1-1.webp", "assets/p-nocta-tech-fleece-hoodie-1-2.webp", "assets/p-nocta-tech-fleece-hoodie-1-3.webp", "assets/p-nocta-tech-fleece-hoodie-1-4.webp"], cats:["esofman-takimi", "hoodie"], desc:"Nocta Tech Fleece Hoodie Tracksuit (Alt Üst Takım). NIKE ürünü."},
+  {id:'dh-027', slug:"5th-gen-syna-x-nike-tech-flecee-hoodie-alt-ust-takim", brand:"NIKE", name:"5th Gen. Syna x Nike Tech Flecee Hoodie (Alt-Üst Takım)", cat:"Eşofman Takımı", price:2190, old:3000, sizes:["S", "M", "L", "XL", "XXL"], stock:{"S": 0, "M": 0, "L": 0, "XL": 0, "XXL": 0}, c:['#1c1c1c','#000000'], k:'tracksuit', images:["assets/p-5th-gen-syna-x-nike-tech-flecee-hoodie-alt-ust-takim-1.webp", "assets/p-5th-gen-syna-x-nike-tech-flecee-hoodie-alt-ust-takim-2.webp"], cats:["esofman-takimi", "hoodie"], desc:"5th Gen. Syna x Nike Tech Flecee Hoodie (Alt-Üst Takım). NIKE ürünü."},
+  {id:'dh-028', slug:"corteiz-woosh-hoodie-tracksuit", brand:"CORTEIZ", name:"Corteiz Woosh Hoodie Tracksuit", cat:"Eşofman Takımı", price:1790, old:3000, sizes:["XS", "S", "M", "L", "XL", "XXL"], stock:{"XS": 0, "S": 0, "M": 0, "L": 0, "XL": 0, "XXL": 0}, c:['#1c1c1c','#000000'], k:'tracksuit', images:["assets/p-corteiz-woosh-hoodie-tracksuit-1.webp", "assets/p-corteiz-woosh-hoodie-tracksuit-2.webp", "assets/p-corteiz-woosh-hoodie-tracksuit-3.webp", "assets/p-corteiz-woosh-hoodie-tracksuit-4.webp"], cats:["esofman-takimi", "sweatshirt"], desc:"Corteiz Woosh Hoodie Tracksuit. CORTEIZ ürünü."},
+  {id:'dh-029', slug:"nike-tech-fleece-alt-ust-takim", brand:"NIKE", name:"5th Gen. Tech Fleece (Alt-Üst Takım)", cat:"Eşofman Takımı", price:1790, old:3000, sizes:["S", "M", "L", "XL", "XXL"], stock:{"S": 0, "M": 0, "L": 0, "XL": 0, "XXL": 0}, c:['#1c1c1c','#000000'], k:'tracksuit', images:["assets/p-nike-tech-fleece-alt-ust-takim-1.webp", "assets/p-nike-tech-fleece-alt-ust-takim-2.webp", "assets/p-nike-tech-fleece-alt-ust-takim-3.webp"], cats:["esofman-takimi"], desc:"5th Gen. Tech Fleece (Alt-Üst Takım). NIKE ürünü."},
+  {id:'dh-030', slug:"fransa-forma", brand:"NIKE", name:"FRANSA FORMA", cat:"Forma", price:449, old:700, sizes:["S", "M", "L", "XL", "XXL"], stock:{"S": 0, "M": 0, "L": 0, "XL": 0, "XXL": 0}, c:['#1c1c1c','#000000'], k:'tshirt', images:["assets/p-fransa-forma-1.webp"], cats:["forma"], desc:"FRANSA FORMA. NIKE ürünü."},
+  {id:'dh-031', slug:"brezilya-forma", brand:"NIKE", name:"BREZİLYA FORMA", cat:"Forma", price:449, old:700, sizes:["S", "M", "L", "XL", "XXL"], stock:{"S": 0, "M": 0, "L": 0, "XL": 0, "XXL": 0}, c:['#1c1c1c','#000000'], k:'tshirt', images:["assets/p-brezilya-forma-1.webp"], cats:["forma"], desc:"BREZİLYA FORMA. NIKE ürünü."},
+  {id:'dh-032', slug:"ispanya-2026-forma", brand:"ADIDAS", name:"İSPANYA 2026 FORMA", cat:"Forma", price:449, old:700, sizes:["S", "M", "L", "XL", "XXL"], stock:{"S": 0, "M": 0, "L": 0, "XL": 0, "XXL": 0}, c:['#1c1c1c','#000000'], k:'tshirt', images:["assets/p-ispanya-2026-forma-1.webp"], cats:["forma"], desc:"İSPANYA 2026 FORMA. ADIDAS ürünü."},
+  {id:'dh-033', slug:"tech-fleece-x-syna-hoodie", brand:"NIKE", name:"Tech Fleece x Syna Hoodie", cat:"Hoodie", price:1290, old:1900, sizes:["S", "M", "L", "XL", "XXL"], stock:{"S": 2, "M": 2, "L": 1, "XL": 1, "XXL": 0}, c:['#1c1c1c','#000000'], k:'hoodie', images:["assets/p-tech-fleece-x-syna-hoodie-1.webp"], cats:["hoodie"], desc:"Central Cee'nin streetwear markası Syna World bu defa çarpıcı bir işbirliğiyle karşınızda. Syna World x Nike işbirliği ile geliştirilen bu özel tasarım, modern çizgilerle ve markaya özel detaylarla süslenmiş. Syna x Nike Tech Fleece Hoodie, hem fonksiyonel\u2026"},
+  {id:'dh-034', slug:"5th-gen-syna-x-nike-tech-flecee-hoodie-1", brand:"NIKE", name:"5th Gen. Syna x Nike Tech Flecee Hoodie", cat:"Hoodie", price:1290, old:1800, sizes:["S", "M", "L", "XL", "XXL"], stock:{"L": 1, "S": 0, "M": 0, "XL": 1, "XXL": 0}, c:['#1c1c1c','#000000'], k:'hoodie', images:["assets/p-5th-gen-syna-x-nike-tech-flecee-hoodie-1-1.webp"], cats:["hoodie"], desc:"5th Gen. Syna x Nike Tech Flecee Hoodie, Syna World'un modern streetwear estetiğini Nike Tech Fleece tasarım anlayışıyla buluşturan sportif ve dikkat çekici bir hoodie modelidir. Hafif ve yumuşak Tech Fleece kumaş yapısı sıcaklık ve konforu dengelerken,\u2026"},
+  {id:'dh-035', slug:"5th-gen-tech-fleece-hoodie", brand:"NIKE", name:"5th Gen. Tech Fleece Hoodie", cat:"Hoodie", price:1290, old:1900, sizes:["S", "M", "L", "XL", "XXL"], stock:{"L": 1, "S": 0, "M": 0, "XL": 1, "XXL": 0}, c:['#1c1c1c','#000000'], k:'hoodie', images:["assets/p-5th-gen-tech-fleece-hoodie-1.webp"], cats:["hoodie"], desc:"5th Gen. Tech Fleece Hoodie, son teknolojiye sahip konforlu ve şık bir seçenektir. Hafif Tech Fleece malzemesi ve double face kumaş mükemmel ısı dengelemesi sağlarken, rahat ve şık bir görünüm sunar. Hoodienin modern kesimi, spor giyimde şıklığı ön plana\u2026"},
+  {id:'dh-036', slug:"5th-gen-syna-x-nike-tech-flecee-hoodie", brand:"NIKE", name:"5th Gen. Syna x Nike Tech Flecee Hoodie", cat:"Hoodie", price:1290, old:1900, sizes:["S", "M", "L", "XL", "XXL"], stock:{"XL": 1, "S": 0, "M": 0, "L": 0, "XXL": 0}, c:['#1c1c1c','#000000'], k:'hoodie', images:["assets/p-5th-gen-syna-x-nike-tech-flecee-hoodie-1.webp"], cats:["hoodie"], desc:"5th Gen. Syna x Nike Tech Flecee Hoodie, Syna World'un modern streetwear estetiğini Nike Tech Fleece tasarım anlayışıyla buluşturan sportif ve dikkat çekici bir hoodie modelidir. Hafif ve yumuşak Tech Fleece kumaş yapısı sıcaklık ve konforu dengelerken,\u2026"},
+  {id:'dh-037', slug:"nocta-tech-fleece-hoodie-2", brand:"NIKE", name:"Nocta Tech Fleece Hoodie", cat:"Hoodie", price:1390, old:1700, sizes:["S", "M", "L", "XL", "XXL"], stock:{"M": 1, "S": 0, "L": 1, "XL": 0, "XXL": 0}, c:['#1c1c1c','#000000'], k:'hoodie', images:["assets/p-nocta-tech-fleece-hoodie-2-1.webp", "assets/p-nocta-tech-fleece-hoodie-2-2.webp"], cats:["hoodie"], desc:"Nike x NOCTA Tech Fleece Hoodie, tasarımında rahatlığı ve şıklığı birleştiriyor. NOCTA'nın özgün stilini Nike'ın teknolojik üstünlüğü ile birleştiren bu ürün, özel Tech Fleece malzemesi sayesinde sizi sıcak tutarken hafiflik ve nefes alabilirlik sağlıyor.\u2026"},
+  {id:'dh-038', slug:"corteiz-woosh-hoodie", brand:"CORTEIZ", name:"Corteiz Woosh Hoodie", cat:"Hoodie", price:790, old:1800, sizes:["XS", "S", "M", "L", "XL", "XXL"], stock:{"M": 1, "XS": 0, "S": 0, "L": 0, "XL": 0, "XXL": 0}, c:['#1c1c1c','#000000'], k:'hoodie', images:["assets/p-corteiz-woosh-hoodie-1.webp", "assets/p-corteiz-woosh-hoodie-2.webp"], cats:["hoodie", "sweatshirt"], desc:"Corteiz Woosh Hoodie. CORTEIZ ürünü."},
+  {id:'dh-039', slug:"psg-5th-gen-tech-fleece-hoodie", brand:"NIKE", name:"PSG 5th Gen. Tech Fleece Hoodie", cat:"Hoodie", price:1290, old:1800, sizes:["S", "M", "L", "XL", "XXL"], stock:{"S": 2, "M": 2, "L": 1, "XL": 1, "XXL": 0}, c:['#1c1c1c','#000000'], k:'hoodie', images:["assets/p-psg-5th-gen-tech-fleece-hoodie-1.webp", "assets/p-psg-5th-gen-tech-fleece-hoodie-2.webp", "assets/p-psg-5th-gen-tech-fleece-hoodie-3.webp"], cats:["hoodie"], desc:"PSG 5th Gen. Tech Fleece Hoodie. NIKE ürünü."},
+  {id:'dh-040', slug:"nike-tech-fleece-5th-gen-windrunner", brand:"NIKE", name:"Nike Tech Fleece 5th Gen Windrunner", cat:"Hoodie", price:1290, old:1700, sizes:["S", "M", "L", "XL", "XXL"], stock:{"S": 1, "M": 2, "L": 0, "XL": 1, "XXL": 0}, c:['#1c1c1c','#000000'], k:'hoodie', images:["assets/p-nike-tech-fleece-5th-gen-windrunner-1.webp"], cats:["hoodie"], desc:"Nike Tech Fleece 5th Gen Windrunner. NIKE ürünü."},
+  {id:'dh-041', slug:"nocta-tech-fleece-hoodie", brand:"NIKE", name:"Nocta Tech Fleece Hoodie", cat:"Hoodie", price:1390, old:1700, sizes:["S", "M", "L", "XL", "XXL"], stock:{"S": 2, "M": 1, "L": 3, "XL": 2, "XXL": 0}, c:['#1c1c1c','#000000'], k:'hoodie', images:["assets/p-nocta-tech-fleece-hoodie-1.webp", "assets/p-nocta-tech-fleece-hoodie-2.webp", "assets/p-nocta-tech-fleece-hoodie-3.webp"], cats:["hoodie"], desc:"Nocta Tech Fleece Hoodie. NIKE ürünü."},
+  {id:'dh-042', slug:"polo-ralph-lauren-hoodie-navy-blue", brand:"POLO RALPH LAUREN", name:"POLO RALPH LAUREN HOODİE NAVY BLUE", cat:"Hoodie", price:990, old:1400, sizes:["S", "M", "L", "XL", "XXL"], stock:{"S": 1, "M": 0, "L": 0, "XL": 2, "XXL": 3}, c:['#1c1c1c','#000000'], k:'hoodie', images:["assets/p-polo-ralph-lauren-hoodie-navy-blue-1.webp"], cats:["hoodie"], desc:"POLO RALPH LAUREN HOODİE NAVY BLUE. POLO RALPH LAUREN ürünü."},
+  {id:'dh-043', slug:"sp5der-pnk-hoodie", brand:"SP5DER", name:"Sp5der P*nk Hoodie", cat:"Hoodie", price:1190, old:1800, sizes:["XS", "S", "M", "L", "XL"], stock:{"XS": 1, "S": 1, "M": 2, "L": 0, "XL": 1}, c:['#1c1c1c','#000000'], k:'hoodie', images:["assets/p-sp5der-pnk-hoodie-1.webp"], cats:["hoodie", "sweatshirt"], desc:"Sp5der P*nk Hoodie. SP5DER ürünü."},
+  {id:'dh-044', slug:"corteiz-alcatraz-hoodie", brand:"CORTEIZ", name:"Corteiz Alcatraz Hoodie", cat:"Hoodie", price:790, old:1600, sizes:["S", "M", "L", "XL", "XXL"], stock:{"S": 2, "M": 2, "L": 0, "XL": 1, "XXL": 0}, c:['#1c1c1c','#000000'], k:'hoodie', images:["assets/p-corteiz-alcatraz-hoodie-1.webp", "assets/p-corteiz-alcatraz-hoodie-2.webp"], cats:["hoodie", "sweatshirt"], desc:"Corteiz Alcatraz Hoodie. CORTEIZ ürünü."},
+  {id:'dh-045', slug:"nike-club-fleece-full-zip-hoodie", brand:"NIKE", name:"Nike Club Fleece Full Zip Hoodie", cat:"Hoodie", price:1190, old:1700, sizes:["S", "M", "L", "XL", "XXL"], stock:{"M": 2, "S": 0, "L": 1, "XL": 3, "XXL": 0}, c:['#1c1c1c','#000000'], k:'hoodie', images:["assets/p-nike-club-fleece-full-zip-hoodie-1.webp", "assets/p-nike-club-fleece-full-zip-hoodie-2.webp"], cats:["hoodie"], desc:"Nike Club Fleece Full Zip Hoodie. NIKE ürünü."},
+  {id:'dh-046', slug:"burberry-hoodie-gri", brand:"BURBERRY", name:"Burberry Hoodie Gri", cat:"Hoodie", price:1090, old:1900, sizes:["S", "M", "L", "XL", "XXL"], stock:{"XXL": 2, "S": 0, "M": 0, "L": 0, "XL": 0}, c:['#1c1c1c','#000000'], k:'hoodie', images:["assets/p-burberry-hoodie-gri-1.webp", "assets/p-burberry-hoodie-gri-2.webp", "assets/p-burberry-hoodie-gri-3.webp", "assets/p-burberry-hoodie-gri-4.webp", "assets/p-burberry-hoodie-gri-5.webp", "assets/p-burberry-hoodie-gri-6.webp"], cats:["hoodie"], desc:"Burberry Hoodie Gri. BURBERRY ürünü."},
+  {id:'dh-047', slug:"polo-ralph-lauren-hoodie-black", brand:"POLO RALPH LAUREN", name:"POLO RALPH LAUREN HOODİE BLACK", cat:"Hoodie", price:990, old:1400, sizes:["S", "M", "L", "XL", "XXL"], stock:{"XL": 1, "S": 0, "M": 0, "L": 0, "XXL": 0}, c:['#1c1c1c','#000000'], k:'hoodie', images:["assets/p-polo-ralph-lauren-hoodie-black-1.webp", "assets/p-polo-ralph-lauren-hoodie-black-2.webp"], cats:["hoodie"], desc:"POLO RALPH LAUREN HOODİE BLACK. POLO RALPH LAUREN ürünü."},
+  {id:'dh-048', slug:"burberry-hoodie-black", brand:"BURBERRY", name:"Burberry Hoodie Black", cat:"Hoodie", price:1090, old:1900, sizes:["S", "M", "L", "XL", "XXL"], stock:{"M": 2, "S": 0, "L": 0, "XL": 0, "XXL": 0}, c:['#1c1c1c','#000000'], k:'hoodie', images:["assets/p-burberry-hoodie-black-1.webp", "assets/p-burberry-hoodie-black-2.webp"], cats:["hoodie"], desc:"Burberry Hoodie Black. BURBERRY ürünü."},
+  {id:'dh-049', slug:"sp5der-beluga-hoodie", brand:"SP5DER", name:"Sp5der Beluga Hoodie", cat:"Hoodie", price:990, old:1300, sizes:["XXS", "XS", "S", "M", "L", "XL", "XXL"], stock:{"XXS": 0, "XS": 0, "S": 0, "M": 0, "L": 0, "XL": 0, "XXL": 0}, c:['#1c1c1c','#000000'], k:'hoodie', images:["assets/p-sp5der-beluga-hoodie-1.webp", "assets/p-sp5der-beluga-hoodie-2.webp"], cats:["hoodie"], desc:"Sp5der Beluga Hoodie , Sp5der'ın özgün ve dikkat çekici streetwear estetiğini modern grafik detaylarla buluşturan özel bir hoodie modelidir. Yumuşak ve rahat kumaş yapısı günlük kullanımda konfor sunarken, rahat ve modern kesimi güçlü bir silüet oluşturur.\u2026"},
+  {id:'dh-050', slug:"sp5der-atlanta-hoodie", brand:"SP5DER", name:"Sp5der Atlanta Hoodie", cat:"Hoodie", price:990, old:1300, sizes:["XXS", "XS", "S", "M", "L", "XL", "XXL"], stock:{"XXS": 0, "XS": 0, "S": 0, "M": 0, "L": 0, "XL": 0, "XXL": 0}, c:['#1c1c1c','#000000'], k:'hoodie', images:["assets/p-sp5der-atlanta-hoodie-1.webp", "assets/p-sp5der-atlanta-hoodie-2.webp"], cats:["hoodie"], desc:"Sp5der Atlanta Hoodie , Sp5der'ın özgün ve dikkat çekici streetwear estetiğini Atlanta sokak kültüründen ilham alan güçlü grafik detaylarla buluşturan özel bir hoodie modelidir. Yumuşak ve rahat kumaş yapısı günlük kullanımda konfor sunarken, geniş ve\u2026"},
+  {id:'dh-051', slug:"supreme-hoodie", brand:"SUPREME", name:"Supreme Hoodie", cat:"Hoodie", price:990, old:1900, sizes:["XS", "S", "M", "L", "XL", "XXL"], stock:{"XS": 0, "S": 0, "M": 0, "L": 0, "XL": 0, "XXL": 0}, c:['#1c1c1c','#000000'], k:'hoodie', images:["assets/p-supreme-hoodie-1.webp", "assets/p-supreme-hoodie-2.webp"], cats:["hoodie", "sweatshirt"], desc:"Hoodie, markanın ikonik New York streetwear kültürünü sade ve güçlü tasarım detaylarıyla buluşturan zamansız bir hoodie modelidir. Yumuşak ve sıcak tutan premium pamuklu kumaş yapısı , gün boyu konfor sunarken dayanıklı dokusuyla uzun süreli kullanım\u2026"},
+  {id:'dh-052', slug:"chrome-hearts-zip-hoodie", brand:"CHROME HEARTS", name:"Chrome Hearts Zip Hoodie", cat:"Hoodie", price:1290, old:1900, sizes:["XXS", "XS", "S", "M", "L", "XL"], stock:{"XXS": 0, "XS": 0, "S": 0, "M": 0, "L": 0, "XL": 0}, c:['#1c1c1c','#000000'], k:'hoodie', images:["assets/p-chrome-hearts-zip-hoodie-1.webp", "assets/p-chrome-hearts-zip-hoodie-2.webp"], cats:["hoodie"], desc:"Chrome Hearts Zip Hoodie. CHROME HEARTS ürünü."},
+  {id:'dh-053', slug:"liverpool-5th-gen-tech-fleece-hoodie", brand:"NIKE", name:"Liverpool 5th Gen. Tech Fleece Hoodie", cat:"Hoodie", price:1290, old:1800, sizes:["S", "M", "L", "XL", "XXL"], stock:{"S": 0, "M": 0, "L": 0, "XL": 0, "XXL": 0}, c:['#1c1c1c','#000000'], k:'hoodie', images:["assets/p-liverpool-5th-gen-tech-fleece-hoodie-1.webp"], cats:["hoodie"], desc:"Liverpool 5th Gen. Tech Fleece Hoodie. NIKE ürünü."},
+  {id:'dh-054', slug:"ralph-lauren-kazak-1", brand:"POLO RALPH LAUREN", name:"Ralph Lauren Kazak", cat:"Kazak", price:749.99, old:1699, sizes:["S", "M", "L", "XL", "XXL"], stock:{"S": 0, "M": 0, "L": 0, "XL": 0, "XXL": 0}, c:['#1c1c1c','#000000'], k:'kazak', images:["assets/p-ralph-lauren-kazak-1-1.webp", "assets/p-ralph-lauren-kazak-1-2.webp"], cats:["kazak"], desc:"Ralph Lauren Kazak. POLO RALPH LAUREN ürünü."},
+  {id:'dh-055', slug:"ralph-lauren-kazak", brand:"POLO RALPH LAUREN", name:"RALPH LAUREN KAZAK", cat:"Kazak", price:749.99, old:1699, sizes:["S", "M", "L", "XL", "XXL"], stock:{"S": 0, "M": 0, "L": 0, "XL": 0, "XXL": 0}, c:['#1c1c1c','#000000'], k:'kazak', images:["assets/p-ralph-lauren-kazak-1.webp", "assets/p-ralph-lauren-kazak-2.webp"], cats:["kazak"], desc:"RALPH LAUREN KAZAK. POLO RALPH LAUREN ürünü."},
+  {id:'dh-056', slug:"canada-goose-mont", brand:"CANADA GOOSE", name:"Canada Goose Mont", cat:"Mont", price:1990, old:3800, sizes:["S", "M", "L", "XL", "XXL"], stock:{"XXL": 2, "S": 0, "M": 0, "L": 0, "XL": 0}, c:['#1c1c1c','#000000'], k:'mont', images:["assets/p-canada-goose-mont-1.webp", "assets/p-canada-goose-mont-2.webp", "assets/p-canada-goose-mont-3.webp", "assets/p-canada-goose-mont-4.webp"], cats:["mont"], desc:"Canada Goose Mont. CANADA GOOSE ürünü."},
+  {id:'dh-057', slug:"chrome-hearts-long-sleeve", brand:"CHROME HEARTS", name:"Chrome Hearts Long Sleeve", cat:"Sweatshirt", price:990, old:1400, sizes:["XS", "S", "M", "L", "XL"], stock:{"XS": 1, "S": 1, "M": 2, "L": 1, "XL": 1}, c:['#1c1c1c','#000000'], k:'sweatshirt', images:["assets/p-chrome-hearts-long-sleeve-1.webp", "assets/p-chrome-hearts-long-sleeve-2.webp"], cats:["sweatshirt"], desc:"Chrome Hearts Long Sleeve , markanın kendine özgü rock ve luxury streetwear estetiğini uzun kollu tişört tasarımıyla buluşturan dikkat çekici bir parçadır. Yumuşak ve rahat kumaş yapısı günlük kullanımda konfor sunarken, modern kesimi farklı streetwear\u2026"},
+  {id:'dh-058', slug:"sp5der-hoodie-black", brand:"SP5DER", name:"Sp5der Hoodie Black", cat:"Sweatshirt", price:890, old:1500, sizes:["S", "M", "L", "XL", "XXL"], stock:{"S": 0, "M": 0, "L": 0, "XL": 0, "XXL": 0}, c:['#1c1c1c','#000000'], k:'sweatshirt', images:["assets/p-sp5der-hoodie-black-1.webp"], cats:["sweatshirt"], desc:"Sp5der Hoodie Black. SP5DER ürünü."},
+  {id:'dh-059', slug:"tommy-hilfiger-sweatshirt", brand:"TOMMY HILFIGER", name:"Tommy Hilfiger Sweatshirt", cat:"Sweatshirt", price:389, old:1899, sizes:["S", "M", "L", "XL", "XXL"], stock:{"S": 0, "M": 0, "L": 0, "XL": 0, "XXL": 0}, c:['#1c1c1c','#000000'], k:'sweatshirt', images:["assets/p-tommy-hilfiger-sweatshirt-1.webp"], cats:["sweatshirt"], desc:"* %100 ORİJİNAL KALİTE * TÜRKİYE'NİN EN UYGUN FİYATLARINDAN * PAMUKLU ÜRÜN * SINIRLI STOK"},
+  {id:'dh-060', slug:"guess-t-shirt-white-upside-down", brand:"GUESS", name:"Guess Tişört White Upside-Down", cat:"Tişört", price:999, old:1499, sizes:["Tek Beden"], stock:{"Tek Beden": 1}, c:['#1c1c1c','#000000'], k:'tshirt', images:["assets/p-guess-t-shirt-white-upside-down-1.webp"], cats:["t-shirt"], desc:"Guess Tişört White Upside-Down. GUESS ürünü."},
+  {id:'dh-061', slug:"calvin-klein-t-shirt-black-original", brand:"CALVIN KLEIN", name:"Calvin Klein Tişört Black", cat:"Tişört", price:890, old:1900, sizes:["S", "M", "L", "XL", "XXL"], stock:{"S": 0, "M": 0, "L": 0, "XL": 0, "XXL": 0}, c:['#1c1c1c','#000000'], k:'tshirt', images:["assets/p-calvin-klein-t-shirt-black-original-1.webp"], cats:["t-shirt"], desc:"Calvin Klein Tişört Black. CALVIN KLEIN ürünü."},
+  {id:'dh-062', slug:"burberry-t-shirt-black", brand:"BURBERRY", name:"Burberry Tişört Black", cat:"Tişört", price:490, old:900, sizes:["S", "M", "L", "XL", "XXL"], stock:{"S": 0, "M": 0, "L": 0, "XL": 0, "XXL": 0}, c:['#1c1c1c','#000000'], k:'tshirt', images:["assets/p-burberry-t-shirt-black-1.webp"], cats:["t-shirt"], desc:"Burberry Tişört Black. BURBERRY ürünü."},
+  {id:'dh-063', slug:"canada-goose-yelek", brand:"CANADA GOOSE", name:"Canada Goose Yelek", cat:"Yelek", price:1290, old:1900, sizes:["S", "M", "L", "XL", "XXL"], stock:{"XL": 1, "S": 0, "M": 0, "L": 0, "XXL": 0}, c:['#1c1c1c','#000000'], k:'yelek', images:["assets/p-canada-goose-yelek-1.webp", "assets/p-canada-goose-yelek-2.webp"], cats:["yelek"], desc:"Canada Goose Yelek, sıcaklığı ve şıklığı bir araya getiren üstün kaliteli bir üründür. Soğuk hava koşullarında tarzınızı korurken, konforlu bir giyim deneyimi sunar. Bu yeleğin dikkat çekici özellikleri arasında yüksek kaliteli izolasyon malzemesi bulunur.\u2026"},
+  {id:'dh-064', slug:"nike-bag", brand:"NIKE", name:"Nike Sırt Çantası", cat:"Aksesuar", price:1490, old:2199, sizes:["Tek Beden"], stock:{"Tek Beden": 1}, c:['#1c1c1c','#000000'], k:'bag', images:["assets/p-nike-bag-1.webp", "assets/p-nike-bag-2.webp", "assets/p-nike-bag-3.webp", "assets/p-nike-bag-4.webp"], cats:["aksesuar", "canta"], desc:"Nike Sırt Çantası. NIKE ürünü."},
+  {id:'dh-065', slug:"nike-tenis-boy-uclu-corap", brand:"NIKE", name:"Nike Tenis Boy Çorap (3'lü)", cat:"Aksesuar", price:190, old:349, sizes:["Tek Beden"], stock:{"Tek Beden": 1}, c:['#1c1c1c','#000000'], k:'bag', images:["assets/p-nike-tenis-boy-uclu-corap-1.webp"], cats:["aksesuar", "corap"], desc:"Nike Tenis Boy Çorap (3'lü). NIKE ürünü."},
+  {id:'dh-066', slug:"goyard-cardholder-white", brand:"GOYARD", name:"Goyard Cardholder — Beyaz", cat:"Aksesuar", price:390, old:899, sizes:["Tek Beden"], stock:{"Tek Beden": 1}, c:['#1c1c1c','#000000'], k:'bag', images:["assets/p-goyard-cardholder-white-1.webp", "assets/p-goyard-cardholder-white-2.webp"], cats:["aksesuar", "cuzdan"], desc:"* %100 ORİJİNAL KALİTE * TÜRKİYE'NİN EN UYGUN FİYATLARINDAN * HAKİKİ DERİ * SINIRLI STOK"},
+];
+
+const MENU = [["<i class=\"fa-solid fa-tag\"></i> ÖZEL İNDİRİMLER", "#/ozel-indirimler", []], ["ANASAYFA", "#/", []], ["ÜST GİYİM", "#/kategori/ust-giyim", [["Hoodie", "#/kategori/hoodie"], ["Sweatshirt", "#/kategori/sweatshirt"], ["Mont", "#/kategori/mont"], ["Yelek", "#/kategori/yelek"], ["Eşofman Takımı", "#/kategori/esofman-takimi"], ["Kazak", "#/kategori/kazak"], ["T-Shirt", "#/kategori/t-shirt"], ["Forma", "#/kategori/forma"]]], ["ALT GİYİM", "#/kategori/alt-giyim", [["Eşofman Altı", "#/kategori/esofman-alti"], ["Boxer", "#/kategori/boxer"], ["Şort", "#/kategori/sort"], ["Pantolon", "#/kategori/pantolon"]]], ["AYAKKABI", "#/kategori/ayakkabi", [["Tüm Ayakkabılar", "#/kategori/ayakkabi"]]], ["HAKKIMIZDA", "#/sayfa/hakkimizda", [["Hakkımızda", "#/sayfa/hakkimizda"], ["İletişim", "#/sayfa/iletisim"], ["S.S.S", "#/sayfa/sss"], ["İade - Değişim Politikası", "#/sayfa/iade"], ["Mesafeli Satış Sözleşmesi", "#/sayfa/mesafeli"], ["KVKK Aydınlatma Metni", "#/sayfa/kvkk"]]], ["MARKALAR", "#/markalar", [["Nike", "#/marka/nike"], ["Burberry", "#/marka/burberry"], ["Polo Ralph Lauren", "#/marka/polo"], ["Adidas", "#/marka/adidas"], ["Corteiz", "#/marka/corteiz"], ["Sp5der", "#/marka/sp5der"], ["Canada Goose", "#/marka/canada-goose"], ["Chrome Hearts", "#/marka/chrome-hearts"], ["Supreme", "#/marka/supreme"], ["Calvin Klein", "#/marka/calvin-klein"], ["Tommy Hilfiger", "#/marka/tommy-hilfiger"], ["Guess", "#/marka/guess"], ["Dsquared2", "#/marka/dsquared"], ["Goyard", "#/marka/goyard"]]]];
+const CAT_ORDER = ["Hoodie", "Sweatshirt", "Kazak", "Tişört", "Forma", "Mont", "Yelek", "Eşofman Takımı", "Eşofman Altı", "Pantolon", "Şort", "Boxer", "Ayakkabı", "Aksesuar"];
+const SLUG2CAT = {"hoodie": "Hoodie", "sweatshirt": "Sweatshirt", "kazak": "Kazak", "t-shirt": "Tişört", "forma": "Forma", "mont": "Mont", "yelek": "Yelek", "esofman-takimi": "Eşofman Takımı", "esofman-alti": "Eşofman Altı", "pantolon": "Pantolon", "sort": "Şort", "boxer": "Boxer", "ayakkabi": "Ayakkabı", "aksesuar": "Aksesuar", "canta": "Aksesuar", "cuzdan": "Aksesuar", "corap": "Aksesuar", "maske": "Aksesuar"};
+const BRANDS = {"nike": "NIKE", "burberry": "BURBERRY", "polo": "POLO RALPH LAUREN", "adidas": "ADIDAS", "corteiz": "CORTEIZ", "sp5der": "SP5DER", "canada-goose": "CANADA GOOSE", "chrome-hearts": "CHROME HEARTS", "supreme": "SUPREME", "calvin-klein": "CALVIN KLEIN", "tommy-hilfiger": "TOMMY HILFIGER", "guess": "GUESS", "dsquared": "DSQUARED2", "goyard": "GOYARD"};
+
+/* ---------- localStorage katmanı ---------- */
+const DB = {
+  k:{users:'dh_users', session:'dh_session', cart:'dh_cart', orders:'dh_orders', news:'dh_news'},
+  read(key, def){ try{ return JSON.parse(localStorage.getItem(key)) ?? def; }catch(e){ return def; } },
+  write(key, val){ localStorage.setItem(key, JSON.stringify(val)); }
+};
+/* ---------- sunucu API (gerçek sipariş / ödeme / giriş) ---------- */
+let API_BASE = window.DH_API_BASE || ((location.protocol === 'file:') ? 'http://localhost:3000' : '');
+const Api = {
+  on: false,          // sunucuya ulaşılabiliyor mu
+  cfg: null,
+  async call(path, {method='GET', body, timeout=12000} = {}){
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), timeout);
+    try{
+      const r = await fetch(API_BASE + path, {
+        method, credentials:'include', signal: ctrl.signal,
+        headers: body ? {'Content-Type':'application/json'} : undefined,
+        body: body ? JSON.stringify(body) : undefined
+      });
+      let data = null;
+      try{ data = await r.json(); }catch(e){}
+      if(!r.ok) throw new Error((data && data.error) || `Sunucu hatası (${r.status})`);
+      return data || {};
+    } finally { clearTimeout(t); }
+  },
+  async init(){
+    // Sunucu bu kökenden sunulmuyorsa (ör. önizleme penceresi) localhost:3000'i dene
+    try{
+      this.cfg = await this.call('/api/config', {timeout:2000});
+      this.on = true;
+    }catch(e){
+      this.on = false;
+      if(API_BASE !== 'http://localhost:3000'){
+        try{
+          await new Promise((res, rej) => {
+            const sc = document.createElement('script');
+            sc.src = 'http://localhost:3000/api/hint';
+            sc.onload = res; sc.onerror = () => rej(new Error('yok'));
+            document.head.appendChild(sc);
+          });
+          API_BASE = 'http://localhost:3000';
+          this.cfg = await this.call('/api/config', {timeout:2000});
+          this.on = true;
+        }catch(e2){ this.on = false; }
+      }
+    }
+    return this.on;
+  }
+};
+
+const State = {
+  users: DB.read(DB.k.users, []),
+  session: DB.read(DB.k.session, null),
+  me: null,                 // sunucudan gelen gerçek kullanıcı
+  cart: DB.read(DB.k.cart, []),
+  orders: DB.read(DB.k.orders, []),
+  news: DB.read(DB.k.news, []),
+  save(){ DB.write(DB.k.users, this.users); DB.write(DB.k.session, this.session); DB.write(DB.k.cart, this.cart); DB.write(DB.k.orders, this.orders); DB.write(DB.k.news, this.news); },
+  user(){
+    if(Api.on) return this.me;
+    return this.session ? this.users.find(u => u.id === this.session) || null : null;
+  }
+};
+
+/* ---------- şifre hash (PBKDF2-SHA256) ---------- */
+async function hashPassword(password, saltHex){
+  const enc = new TextEncoder();
+  const salt = hexToBytes(saltHex);
+  const key = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({name:'PBKDF2', salt, iterations:120000, hash:'SHA-256'}, key, 256);
+  return bytesToHex(new Uint8Array(bits));
+}
+function randomSalt(){
+  const a = new Uint8Array(16); crypto.getRandomValues(a); return bytesToHex(a);
+}
+function bytesToHex(b){ return [...b].map(x => x.toString(16).padStart(2,'0')).join(''); }
+function hexToBytes(h){ const b = new Uint8Array(h.length/2); for(let i=0;i<b.length;i++) b[i]=parseInt(h.substr(i*2,2),16); return b; }
+
+/* ---------- auth ---------- */
+async function registerUser(name, email, password){
+  if(Api.on){
+    const {user} = await Api.call('/api/auth/register', {method:'POST', body:{name, email, password}});
+    State.me = user; State.session = user.id; State.save();
+    return user;
+  }
+  email = email.trim().toLowerCase();
+  if(!name.trim()) throw new Error('İsmini yaz.');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('Geçerli bir e-posta gir.');
+  if(password.length < 6) throw new Error('Şifre en az 6 karakter olmalı.');
+  if(State.users.some(u => u.email === email)) throw new Error('Bu e-posta ile zaten kayıt var. Giriş yap.');
+  const salt = randomSalt();
+  const hash = await hashPassword(password, salt);
+  const user = {id:uid('U'), name:name.trim(), email, salt, hash, created:Date.now()};
+  State.users.push(user);
+  State.session = user.id;
+  State.save();
+  return user;
+}
+async function loginUser(email, password){
+  if(Api.on){
+    const {user} = await Api.call('/api/auth/login', {method:'POST', body:{email, password}});
+    State.me = user; State.session = user.id; State.save();
+    return user;
+  }
+  email = email.trim().toLowerCase();
+  const user = State.users.find(u => u.email === email);
+  if(!user) throw new Error('Bu e-posta ile kayıt bulunamadı.');
+  const hash = await hashPassword(password, user.salt);
+  if(hash !== user.hash) throw new Error('Şifre hatalı.');
+  State.session = user.id;
+  State.save();
+  return user;
+}
+function logout(){
+  if(Api.on){ Api.call('/api/auth/logout', {method:'POST'}).catch(()=>{}); State.me = null; }
+  State.session = null; State.save();
+}
+/* Google ile devam et: sunucu OAuth akışına yönlendirir, dönüşte #/?login=ok gelir */
+function googleLogin(){
+  if(!Api.on){ toast('Google ile giriş için siteyi sunucuyla (server klasöründe npm start) açmalısın.'); return; }
+  if(!Api.cfg || !Api.cfg.google){ toast('Google girişi sunucuda yapılandırılmamış (GOOGLE_CLIENT_ID).'); return; }
+  location.href = API_BASE + '/api/auth/google';
+}
+
+/* ---------- stok ---------- */
+function stockOf(p, size){ if(!p.stock) return Infinity; return p.stock[size] ?? 0; }
+function inStock(p){ return p.sizes.some(sz => stockOf(p, sz) > 0); }
+
+/* ---------- sepet ---------- */
+function cartCount(){ return State.cart.reduce((s,i)=>s+i.qty,0); }
+function cartSubtotal(){ return State.cart.reduce((s,i)=>s + i.price*i.qty, 0); }
+function addToCart(id, size, qty=1){
+  const p = CATALOG.find(x => x.id === id);
+  if(!p) return;
+  if(p.sizes.length && !size) size = p.sizes.find(sz => stockOf(p, sz) > 0) || p.sizes[0];
+  if(stockOf(p, size) <= 0){ toast('Bu beden tükendi'); return; }
+  const key = id + '|' + size;
+  const ex = State.cart.find(i => i.key === key);
+  if(ex) ex.qty += qty;
+  else State.cart.push({key, id, size, qty, price:p.price, name:p.name, brand:p.brand, img:productImage(p.name, p.c[0], p.c[1], p.k)});
+  State.save(); renderCart(); toast(`${p.name} sepete eklendi`);
+}
+function setQty(key, qty){
+  const it = State.cart.find(i => i.key === key);
+  if(!it) return;
+  it.qty = Math.max(0, qty);
+  if(it.qty === 0) State.cart = State.cart.filter(i => i.key !== key);
+  State.save(); renderCart();
+}
+function removeFromCart(key){ State.cart = State.cart.filter(i => i.key !== key); State.save(); renderCart(); }
+
+/* ---------- ürün kartı ---------- */
+function productCard(p){
+  const disc = p.old && p.old > p.price ? Math.round((1 - p.price/p.old)*100) : 0;
+  const img = (p.images && p.images[0]) || productImage(p.name, p.c[0], p.c[1], p.k);
+  const sold = !inStock(p);
+  return `<article class="card" data-pid="${p.id}">
+    <div class="thumb">
+      <img src="${img}" alt="${esc(p.name)}">
+      ${disc ? `<span class="disc">%${disc}</span>` : ''}
+      ${sold ? `<span class="out">TÜKENDİ</span>` : ''}
+    </div>
+    <div class="body">
+      <span class="brand">${esc(p.brand)}</span>
+      <span class="name">${esc(p.name)}</span>
+      <div class="price">${p.old && p.old > p.price ? `<s>${money(p.old)}</s>` : ''}<b>${money(p.price)}</b></div>
+    </div>
+  </article>`;
+}
+
+/* ---------- sayfalar ---------- */
+function pageHome(){
+  const newOnes = CATALOG.filter(p=>inStock(p)).slice(0,8);
+  const sale = CATALOG.filter(p => p.old && p.old > p.price).sort((a,b)=>((b.old-b.price)/b.old)-((a.old-a.price)/a.old)).slice(0,8);
+  const heroItems = CATALOG.filter(p=>inStock(p) && p.images && p.images.length).slice(0,4);
+  const hero = heroItems[0] || CATALOG[0];
+  const hdisc = hero.old && hero.old > hero.price ? Math.round((1-hero.price/hero.old)*100) : 0;
+  const catCount = c => CATALOG.filter(p => p.cat === c).length;
+  const topCats = ['Hoodie','Sweatshirt','Eşofman Takımı','Eşofman Altı','Ayakkabı','Aksesuar'];
+  const brandList = [...new Set(CATALOG.map(p=>p.brand).filter(Boolean))].sort();
+  return `
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="kicker">● YENİ SEZON DROP</span>
+        <h1>Drip'in adresi:<br><em>DRIPHOLMES</em></h1>
+        <p>Hoodie'den tech fleece'e, ayakkabıdan aksesuara; her parça tek tek kontrol edilir, aynı gün kargoya verilir. 14 gün koşulsuz iade.</p>
+        <div class="cta">
+          <a class="btn pri" href="#/shop">KOLEKSİYONU KEŞFET</a>
+          <a class="btn gho" href="#/ozel-indirimler">ÖZEL İNDİRİMLER</a>
+        </div>
+      </div>
+      <div class="hero-swipe">
+        ${heroItems.map((h,i)=>`<div class="slide ${i===0?'on':''}"><img src="${h.images[0]}" alt="${esc(h.name)}"></div>`).join('')}
+        <span class="float">${hdisc?`%${hdisc} İNDİRİM`:'YENİ'}</span>
+        <div class="tag">${esc(hero.name)}<span>${esc(hero.brand)} • ${money(hero.price)}</span></div>
+        <div class="dots">${heroItems.map((_,i)=>`<button class="${i===0?'on':''}"></button>`).join('')}</div>
+      </div>
+    </div>
+  </section>
+  <div class="perks">
+    <div class="perk"><i class="fa-solid fa-shield-halved"></i><b>256 Bit SSL</b><span>Güvenli alışveriş</span></div>
+    <div class="perk"><i class="fa-solid fa-truck-fast"></i><b>Aynı gün kargo</b><span>16:00'a kadar siparişler</span></div>
+    <div class="perk"><i class="fa-solid fa-rotate-left"></i><b>14 gün iade</b><span>Koşulsuz değişim</span></div>
+    <div class="perk"><i class="fa-solid fa-headset"></i><b>7/24 destek</b><span>Her zaman ulaş</span></div>
+  </div>
+  <section class="block wrap">
+    <div class="head"><div><h2>Kategoriler</h2><p>Ne aradığını bil</p></div><a href="#/shop">Tümünü gör <i class="fa-solid fa-arrow-right"></i></a></div>
+    <div class="catcards">
+      ${topCats.map(c=>{
+        const first = CATALOG.find(p=>p.cat===c && p.images && p.images.length);
+        return `<a class="catcard" href="#/shop?cat=${encodeURIComponent(c)}">
+          <img src="${first?first.images[0]:productImage(c,'#1c1c1c','#000','tshirt')}" alt="${esc(c)}">
+          <small>${catCount(c)} ürün</small><b>${esc(c)}</b></a>`;
+      }).join('')}
+    </div>
+  </section>
+  <section class="block wrap">
+    <div class="head">
+      <div><h2>En Yeniler</h2><p>Bu hafta gelen drop'lar</p></div>
+      <a href="#/shop">Tümünü gör <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    <div class="grid stagger">${newOnes.map(productCard).join('')}</div>
+  </section>
+  <section class="block wrap">
+    <div class="head">
+      <div><h2>Özel İndirimler</h2><p>Fiyatı düşenler</p></div>
+      <a href="#/ozel-indirimler">Tüm indirimler <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    <div class="grid stagger">${sale.map(productCard).join('')}</div>
+  </section>
+  <section class="block wrap">
+    <div class="head"><div><h2>Markalar</h2><p>Neyin peşindesin?</p></div></div>
+    <div class="brands">
+      ${brandList.map(b=>`<a href="#/marka/${encodeURIComponent(b.toLowerCase().replace(/[^a-z0-9]+/g,'-'))}">${esc(b)}</a>`).join('')}
+    </div>
+  </section>
+  <section class="block wrap">
+    <div class="head"><div><h2>Neden DripHolmes</h2><p>Her siparişte aynı standart</p></div></div>
+    <div class="reviews">
+      <div class="review"><div class="stars">${'<i class="fa-solid fa-star"></i>'.repeat(5)}</div><p>Salı akşamı sipariş verdim, perşembe sabahı kapımdaydı. Bu hızı beklemiyordum.</p><b>Mert K.</b><small>@mertk</small></div>
+      <div class="review"><div class="stars">${'<i class="fa-solid fa-star"></i>'.repeat(5)}</div><p>Fotoğraftakiyle aynı. Ekranda gördüğüm neyse o geldi.</p><b>Zeynep A.</b><small>@zeyyy</small></div>
+      <div class="review"><div class="stars">${'<i class="fa-solid fa-star"></i>'.repeat(5)}</div><p>Dördüncü siparişim. Her seferinde aynı özen, aynı hız. Artık başka yere bakmıyorum.</p><b>Deniz M.</b><small>@seaM</small></div>
+    </div>
+  </section>
+  <section class="block wrap">
+    <div class="news">
+      <div><h3>Ekibe katıl</h3><p>Kampanya ve sürprizlerden ilk sen haberdar ol. Haftada en fazla bir e-posta.</p></div>
+      <form id="newsForm"><input type="email" id="newsEmail" placeholder="e-posta adresin" required><button class="btn pri" type="submit"><i class="fa-solid fa-paper-plane"></i> KATIL</button></form>
+    </div>
+  </section>`;
+}
+
+/* ---------- ortak parçalar ---------- */
+function phead(crumbs, title, sub){
+  return `<div class="phead">
+    <div><div class="crumb">${crumbs.map((c,i)=>i<crumbs.length-1?`<a href="${c[1]}">${esc(c[0])}</a><i class="fa-solid fa-chevron-right"></i>`:`<span>${esc(c[0])}</span>`).join('')}</div>
+    <h1>${esc(title)}</h1>${sub?`<p>${esc(sub)}</p>`:''}</div>
+  </div>`;
+}
+function sortBar(query, total){
+  const sort = query.get('sort') || 'new';
+  return `<div class="toolbar">
+    <div class="chips">${['Tümü',...CAT_ORDER].filter(c=>c==='Tümü'||CATALOG.some(p=>p.cat===c)).map(c=>{
+      const on = (query.get('cat')||'Tümü') === c;
+      return `<a class="chip ${on?'on':''}" href="#/shop?cat=${encodeURIComponent(c)}">${esc(c)}</a>`;
+    }).join('')}</div>
+    <select id="sortSel">
+      <option value="new" ${sort==='new'?'selected':''}>Önerilen</option>
+      <option value="price-asc" ${sort==='price-asc'?'selected':''}>Fiyat: Artan</option>
+      <option value="price-desc" ${sort==='price-desc'?'selected':''}>Fiyat: Azalan</option>
+      <option value="disc" ${sort==='disc'?'selected':''}>En çok indirim</option>
+      <option value="disc-pct" ${sort==='disc-pct'?'selected':''}>İndirim oranı: Artan</option>
+      <option value="old" ${sort==='old'?'selected':''}>İlk eklenen</option>
+    </select>
+  </div>`;
+}
+function applySort(list, sort){
+  const l = [...list];
+  if(sort === 'price-asc') l.sort((a,b)=>a.price-b.price);
+  if(sort === 'price-desc') l.sort((a,b)=>b.price-a.price);
+  if(sort === 'disc') l.sort((a,b)=>((b.old||b.price)-b.price)-((a.old||a.price)-a.price));
+  if(sort === 'disc-pct') l.sort((a,b)=>((b.old&&b.old>b.price?(b.old-b.price)/b.old:0))-((a.old&&a.old>a.price?(a.old-a.price)/a.old:0)));
+  if(sort === 'old') l.reverse();
+  return l;
+}
+function pageShop(query){
+  const cat = query.get('cat') || 'Tümü';
+  const sort = query.get('sort') || 'new';
+  const list = applySort(cat === 'Tümü' ? CATALOG : CATALOG.filter(p => p.cat === cat), sort);
+  return `${phead([['Anasayfa','#/'],['Tüm Ürünler','#/shop'],[cat==='Tümü'?'Tümü':cat,'']], cat === 'Tümü' ? 'Tüm Ürünler' : cat, list.length + ' ürün')}
+  <section class="block wrap">
+    ${sortBar(query, list.length)}
+    ${list.length ? `<div class="grid stagger">${list.map(productCard).join('')}</div>` : `<div class="empty">Bu kategoride ürün yok.</div>`}
+  </section>`;
+}
+function pageOz(){
+  const list = applySort(CATALOG.filter(p => p.old && p.old > p.price), 'disc-pct');
+  return `${phead([['Anasayfa','#/'],['Özel İndirimler','']], 'Özel İndirimler', list.length + ' üründe fırsat')}
+  <section class="block wrap"><div class="grid stagger">${list.map(productCard).join('')}</div></section>`;
+}
+function pageCat(slug){
+  const cat = SLUG2CAT[slug];
+  const list = cat ? CATALOG.filter(p => p.cat === cat) : [];
+  return `${phead([['Anasayfa','#/'],['Kategoriler','#/shop'],[cat||slug,'']], cat || slug, list.length + ' ürün')}
+  <section class="block wrap">${sortBar(new URLSearchParams(''), list.length)}${list.length?`<div class="grid stagger">${list.map(productCard).join('')}</div>`:`<div class="empty">Bu kategoride ürün yok.</div>`}</section>`;
+}
+function pageBrand(slug){
+  const brand = BRANDS[slug] || slug;
+  const list = CATALOG.filter(p => p.brand === brand);
+  return `${phead([['Anasayfa','#/'],['Markalar','#/markalar'],[brand,'']], brand, list.length + ' ürün')}
+  <section class="block wrap">${list.length?`<div class="grid stagger">${list.map(productCard).join('')}</div>`:`<div class="empty">Bu markada ürün yok.</div>`}</section>`;
+}
+function pageBrands(){
+  const bs = Object.entries(BRANDS).map(([slug,b])=>({slug,b,n:CATALOG.filter(p=>p.brand===b).length})).filter(x=>x.n);
+  return `${phead([['Anasayfa','#/'],['Markalar','']], 'Markalar', bs.length + ' marka')}
+  <section class="block wrap"><div class="catcards">${bs.map(x=>{
+    const first = CATALOG.find(p=>p.brand===x.b && p.images && p.images.length);
+    return `<a class="catcard" href="#/marka/${x.slug}"><img src="${first?first.images[0]:productImage(x.b,'#1c1c1c','#000','tshirt')}" alt="${esc(x.b)}"><small>${x.n} ürün</small><b>${esc(x.b)}</b></a>`;
+  }).join('')}</div></section>`;
+}
+function pageSearch(q){
+  const term = q.trim().toLowerCase();
+  const list = CATALOG.filter(p => (p.name + ' ' + p.brand + ' ' + p.cat).toLowerCase().includes(term));
+  return `${phead([['Anasayfa','#/'],['Arama','']], '“' + q + '”', list.length + ' ürün bulundu')}
+  <section class="block wrap">
+    ${list.length ? `<div class="grid stagger">${list.map(productCard).join('')}</div>` : `<div class="empty">Aradığın ürün bulunamadı. Farklı bir kelime dene.</div>`}
+  </section>`;
+}
+function pageTrack(){
+  return `${phead([['Anasayfa','#/'],['Sipariş Takibi','']], 'Sipariş Takibi', 'E-posta ve sipariş numaranla sorgula')}
+  <section class="block wrap">
+    <div style="max-width:460px">
+      <div class="field"><label>E-posta</label><input id="trkEmail" type="email" placeholder="ornek@mail.com"></div>
+      <div class="field"><label>Sipariş Numarası</label><input id="trkNo" placeholder="DH-..."></div>
+      <button class="btn pri" id="trkBtn">SORGULA</button>
+      <div id="trkResult" style="margin-top:18px"></div>
+    </div>
+  </section>`;
+}
+
+/* ---------- statik sayfalar (driphome.com.tr içerikleri) ---------- */
+function pageStatic(kind){
+  const data = {
+    hakkimizda:{t:'Hakkımızda', b:`<p>DripHolmes, drip giyim ve streetwear kültürünü sevenler için kurulmuş bir mağaza. Amacımız, en çok aranan parçaları — tech fleece'ten hoodie'ye, sneaker'dan aksesuara — makul fiyatlarla ve gerçek stoklarla sunmak.</p><p>Her ürün kargoya verilmeden önce tek tek kontrol edilir. Soruların için 7/24 bize ulaşabilirsin.</p>`},
+    iletisim:{t:'İletişim', b:`<p><b>WhatsApp:</b> +90 554 010 9518</p><p><b>E-posta:</b> destek@dripholmes.com</p><p><b>Adres:</b> İstanbul</p><p>Mesajlarına genellikle aynı gün içinde dönüyoruz.</p>`},
+    iade:{t:'İade ve Değişim Politikası', b:`<p>Ürünlerimiz replika kategorisindedir. Bu nedenle yalnızca üretim hatası veya defolu (kusurlu) ürünlerde iade kabul edilmektedir.</p><p>Bunun dışındaki durumlarda iade/değişim talepleri değerlendirilmez.</p><h3>Cayma Hakkı</h3><p>Cayma hakkı, ürün kullanılmadığı ve iade şartlarına uyulduğu sürece 14 gündür.</p><h3>Kargo</h3><p>16:00'a kadar verilen siparişler aynı gün kargoya verilir. Teslimat 1-3 iş günü sürer. Kargo takip numaranız SMS veya e-posta ile gönderilir.</p>`},
+    mesafeli:{t:'Mesafeli Satış Sözleşmesi', b:`<p>Müşteri, ürün sipariş verirken bu sözleşmeyi elektronik ortamda onaylamış sayılır. Ürünlerimiz “replika” kategorisinde olup, ürün açıklamalarında bu bilgi açıkça belirtilmiştir.</p><p>Cayma hakkı, ürün kullanılmadığı ve yukarıda belirtilen iade şartlarına uyulduğu sürece 14 gündür.</p><h3>Teslimat Politikası</h3><p>Siparişleriniz, stok sorunu olmadığı sürece ortalama olarak <b>aynı iş günü</b> içinde kargoya teslim edilir.</p><p>Kargo takip numaranız, siparişiniz yola çıktığında size SMS veya e-posta yoluyla otomatik olarak gönderilir.</p><p>Tüm gönderimler Türkiye geneline yapılmaktadır.</p><p>Kargo firmasının operasyonel süreçlerinden kaynaklanan gecikmelerden dolayı DripHolmes sorumlu tutulamaz.</p><h3>İletişim Bilgileri</h3><p><b>Firma Adı:</b> DripHolmes<br><b>Web Sitesi:</b> dripholmes.com<br><b>E-posta:</b> destek@dripholmes.com<br><b>Telefon / WhatsApp:</b> +90 (554) 010 95 18</p>`},
+    kvkk:{t:'KVKK Aydınlatma Metni', b:`<p>DripHolmes olarak, kişisel verilerinizin güvenliğine ve gizliliğine önem veriyoruz. 6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) uyarınca, verileriniz hukuka uygun şekilde işlenir ve korunur.</p><h3>İşlenen Veriler</h3><ul><li>Ad, soyad, e-posta, telefon</li><li>Teslimat ve fatura adresi</li><li>Sipariş bilgileri ve ödeme kayıtları</li></ul><h3>Kullanım Amacı</h3><p>Siparişlerinizi teslim etmek, müşteri desteği sağlamak, yasal yükümlülükleri yerine getirmek ve (onayınızla) kampanya bilgisi göndermek.</p><h3>Haklarınız</h3><p>Verilerinize erişme, düzeltme, silme ve işlenmesine itiraz etme haklarınız vardır. Talepleriniz için bize ulaşabilirsiniz.</p>`},
+    sss:{t:'S.S.S', b:`<div class="faq">
+      <details open><summary>Hangi beden bana uygun olur?</summary><p>Ürünler kalıbına göre çalışır. Dar kalıplı ürünlerde bir beden büyük tercih edebilirsiniz; oversize ürünlerde kendi bedeninizi seçebilirsiniz. Her ürün sayfasında stok ve beden bilgisi yer alır.</p></details>
+      <details><summary>Hangi ödeme yöntemlerini kullanabilirim?</summary><p>Kredi kartı, banka kartı ve havale/EFT ile ödeme yapabilirsiniz. Tüm işlemler 256 bit SSL ile korunur.</p></details>
+      <details><summary>Siparişim kaç gün içinde elime ulaşır?</summary><p>16:00'a kadar verilen siparişler aynı gün kargoya verilir. Teslimat ortalama 1-3 iş günü sürer.</p></details>
+      <details><summary>Kargomu nasıl takip edebilirim?</summary><p>Kargo takip numaranız siparişiniz yola çıktığında SMS veya e-posta ile gönderilir. Ayrıca “Sipariş Takibi” sayfasından e-posta ve sipariş numaranızla sorgulayabilirsiniz.</p></details>
+      <details><summary>Size nasıl güvenebilirim?</summary><p>Tüm siparişler 3D Secure ile güvenli alışveriş, 12 aya varan taksit seçenekleri ve 14 gün koşulsuz iade imkânı sunar.</p></details>
+      <details><summary>Hesabımı nasıl oluştururum?</summary><p>Sağ üstteki “Hesabım” butonuna tıklayıp e-posta ve şifrenle kayıt olabilirsin. Hesabınla siparişlerini takip edebilirsin.</p></details>
+    </div>`},
+    contact:{t:'İletişim', b:`<p>DripHolmes mağazasına ulaşmak için formu doldur veya WhatsApp hattımızı kullan.</p><form class="cform" id="contactForm">
+      <div><label>Ad *</label><input name="ad" required></div>
+      <div><label>Soyad *</label><input name="soyad" required></div>
+      <div><label>E-posta *</label><input name="email" type="email" required></div>
+      <div><label>Telefon</label><input name="tel"></div>
+      <div class="full"><label>Mesaj *</label><textarea name="mesaj" required></textarea></div>
+      <label class="chk full"><input type="checkbox" required> Kişisel verilerin korunması kanunu okudum, onaylıyorum.</label>
+      <div class="full"><button class="btn pri" type="submit">GÖNDER</button></div>
+    </form>`},
+    shipping:{t:'Teslimat & İade', b:`<p><b>Kargo:</b> 16:00'a kadar verilen siparişler aynı gün kargoya verilir. Teslimat 1-3 iş günü sürer.</p><p><b>İade:</b> Ürünü teslim aldıktan sonra 14 gün içinde koşullu iade edebilirsin. Ürün kullanılmamış ve etiketleri yerinde olmalı.</p>`},
+    faq:{t:'S.S.S', b:''}
+  };
+  const d = data[kind] || data.hakkimizda;
+  return `${phead([['Anasayfa','#/'],['Bilgi',''],[d.t,'']], d.t)}
+  <section class="block wrap"><div class="doc">${d.b}</div></section>`;
+}
+
+/* ---------- router ---------- */
+function route(){
+  const h = location.hash.slice(1) || '/';
+  const [path, qs] = h.split('?');
+  const q = new URLSearchParams(qs || '');
+  const app = $('#app');
+  let html = '';
+  if(path === '/' ) html = pageHome();
+  else if(path === '/shop') html = pageShop(q);
+  else if(path === '/ozel-indirimler') html = pageOz();
+  else if(path.startsWith('/kategori/')) html = pageCat(path.split('/')[2]);
+  else if(path === '/markalar') html = pageBrands();
+  else if(path.startsWith('/marka/')) html = pageBrand(path.split('/')[2]);
+  else if(path === '/search') html = pageSearch(q.get('q') || '');
+  else if(path.startsWith('/urun/')) { const p = CATALOG.find(x => x.id === path.split('/')[2]); if(p){ app.innerHTML = pdpHTML(p); app.classList.remove('anim'); void app.offsetWidth; app.classList.add('anim'); bindPdp(p); window.scrollTo({top:0}); return; } html = pageHome(); }
+  else if(path === '/track') html = pageTrack();
+  else if(path.startsWith('/sayfa/')) html = pageStatic(path.split('/')[2]);
+  else if(path.startsWith('/page/')) html = pageStatic(path.split('/')[2]);
+  else html = pageHome();
+  app.innerHTML = html;
+  app.classList.remove('anim');
+  void app.offsetWidth;
+  app.classList.add('anim');
+  app.classList.toggle('page-product', path.startsWith('/urun/'));
+  $$('#mainnav a').forEach(a => a.classList.toggle('on', a.dataset.nav && (path === '/' && a.dataset.nav === 'home' || path === '/shop' && a.dataset.nav === 'shop')));
+  // sıralama seçimi
+  const ss = $('#sortSel');
+  if(ss) ss.onchange = () => { q.set('sort', ss.value); location.hash = (path === '/shop' ? '#/shop?' : '#/shop?') + q.toString(); };
+  // iletişim formu
+  const cf = $('#contactForm');
+  if(cf) cf.onsubmit = e => { e.preventDefault(); cf.reset(); toast('Mesajın alındı, en kısa sürede döneceğiz.'); };
+  // bülten
+  const nf = $('#newsForm');
+  if(nf) nf.onsubmit = e => { e.preventDefault(); const v = $('#newsEmail').value.trim(); if(!v) return; if(!State.news.includes(v)){ State.news.push(v); State.save(); } nf.reset(); toast('Bültene kaydoldun'); };
+  // takip
+  const tb = $('#trkBtn');
+  if(tb) tb.onclick = async () => {
+    const em = $('#trkEmail').value.trim().toLowerCase(), no = $('#trkNo').value.trim().toUpperCase();
+    const out = $('#trkResult');
+    out.innerHTML = `<div class="empty"><i class="fa-solid fa-circle-notch fa-spin"></i> Sorgulanıyor…</div>`;
+    let o = State.orders.find(o => o.email === em && o.no === no);
+    if(!o && Api.on){
+      try{
+        const r = await Api.call('/api/orders/' + encodeURIComponent(no) + '?email=' + encodeURIComponent(em));
+        if(r && r.no) o = r;
+      }catch(e){}
+    }
+    out.innerHTML = o ? orderHTML(o) : `<div class="msg err">Bu e-posta ve sipariş numarasıyla kayıt bulunamadı.</div>`;
+  };
+  window.scrollTo({top:0});
+}
+
+/* ---------- sepet çekmecesi ---------- */
+function renderCart(){
+  $('#cartCount').textContent = cartCount();
+  const body = $('#cartBody'), foot = $('#cartFoot');
+  if(!State.cart.length){
+    body.innerHTML = `<div class="empty">Sepetin boş.<br><br><a class="btn gho sm" href="#/shop" data-close="cart"><i class="fa-solid fa-arrow-right"></i> Alışverişe başla</a></div>`;
+    foot.innerHTML = '';
+    return;
+  }
+  body.innerHTML = State.cart.map(i => `
+    <div class="line">
+      <img src="${i.img}" alt="">
+      <div class="info">
+        <b>${esc(i.name)}</b>
+        <small>${esc(i.brand)} • Beden: ${esc(i.size)}</small>
+        <div>
+          <div class="qty">
+            <button data-qty="${i.key}" data-d="-1"><i class="fa-solid fa-minus"></i></button><span>${i.qty}</span><button data-qty="${i.key}" data-d="1"><i class="fa-solid fa-plus"></i></button>
+          </div>
+          <button class="rm" data-rm="${i.key}"><i class="fa-solid fa-trash-can"></i> Kaldır</button>
+        </div>
+      </div>
+      <div style="font-weight:800">${money(i.price*i.qty)}</div>
+    </div>`).join('');
+  const sub = cartSubtotal();
+  const ship = sub >= 1500 ? 0 : 79;
+  foot.innerHTML = `
+    <div class="sumrow"><span>Ara toplam</span><span>${money(sub)}</span></div>
+    <div class="sumrow"><span>Kargo</span><span>${ship ? money(ship) : 'Ücretsiz'}</span></div>
+    <div class="sumrow total"><span>Toplam</span><span>${money(sub + ship)}</span></div>
+    <button class="btn pri block" id="checkoutBtn" style="margin-top:12px"><i class="fa-solid fa-lock"></i> ÖDEMEYE GEÇ</button>
+    <div class="hint" style="text-align:center;margin-top:8px">1500₺ üzeri kargo ücretsiz</div>`;
+  $('#checkoutBtn').onclick = openCheckout;
+}
+
+/* ---------- ürün detay modalı ---------- */
+let PDP = { idx:0, sel:null, qty:1, id:null };
+
+function openProduct(id){
+  const p = CATALOG.find(x => x.id === id);
+  if(!p) return;
+  PDP.id = id;
+  PDP.idx = 0;
+  PDP.qty = 1;
+  PDP.sel = p.sizes.find(sz => stockOf(p, sz) > 0) || p.sizes[0];
+  if(location.hash !== '#/urun/' + p.id) location.hash = '#/urun/' + p.id;
+  else route();
+}
+
+function pdpHTML(p){
+  const imgs = (p.images && p.images.length) ? p.images : [productImage(p.name, p.c[0], p.c[1], p.k)];
+  const disc = p.old && p.old > p.price ? Math.round((1 - p.price/p.old)*100) : 0;
+  const favs = DB.read('dh_favs', []);
+  const isFav = favs.includes(p.id);
+  const q = stockOf(p, PDP.sel);
+  const sold = !inStock(p);
+  const related = CATALOG.filter(x => x.cat === p.cat && x.id !== p.id).slice(0,4);
+  const rel = related.length ? related : CATALOG.filter(x => x.id !== p.id).slice(0,4);
+  return `
+  <div class="pdp">
+    <div class="pdp-top">
+      <div class="crumb"><a href="#/">Anasayfa</a><i class="fa-solid fa-chevron-right"></i><a href="#/shop?cat=${encodeURIComponent(p.cat)}">${esc(p.cat)}</a><i class="fa-solid fa-chevron-right"></i><span>${esc(p.name)}</span></div>
+      <a class="btn gho sm" href="#/shop"><i class="fa-solid fa-arrow-left"></i> Alışverişe dön</a>
+    </div>
+    <div class="pdp-hero">
+      <div class="gallery">
+        <div class="main">
+          <img id="pdpMain" src="${imgs[PDP.idx]}" alt="${esc(p.name)}">
+          <span class="count">${PDP.idx+1} / ${imgs.length}</span>
+          <button class="fav ${isFav?'on':''}" id="pdpFav" title="Favorilere ekle"><i class="fa-${isFav?'solid':'regular'} fa-heart"></i></button>
+          ${imgs.length>1 ? `<button class="nav prev" id="pdpPrev"><i class="fa-solid fa-chevron-left"></i></button><button class="nav next" id="pdpNext"><i class="fa-solid fa-chevron-right"></i></button>` : ''}
+        </div>
+        ${imgs.length>1 ? `<div class="thumbs">${imgs.map((im,n)=>`<button data-th="${n}" class="${n===PDP.idx?'on':''}"><img src="${im}" alt=""></button>`).join('')}</div>` : ''}
+      </div>
+      <div class="info">
+        <span class="brand">${esc(p.brand)}</span>
+        <h1>${esc(p.name)}</h1>
+        <div class="price"><b>${money(p.price)}</b>${p.old ? `<s>${money(p.old)}</s>` : ''}${disc ? `<span class="disc">-%${disc}</span>` : ''}</div>
+        <p class="desc">${esc(p.desc)}</p>
+        <span class="lbl">Beden</span>
+        <div class="sizesel" id="pdpSizes">${p.sizes.map(s=>{const qq=stockOf(p,s);return `<button data-sz="${esc(s)}" class="${s===PDP.sel?'on':''}" ${qq<=0?'disabled title="Tükendi"':''}>${esc(s)}</button>`}).join('')}</div>
+        <div class="stockline" id="pdpStock">${p.stock ? (q>0?`<i class="fa-solid fa-circle-check"></i>Stokta ${q} adet`:`<i class="fa-solid fa-triangle-exclamation"></i>Bu beden tükendi`) : ''}</div>
+        <div class="cta-row">
+          <div class="qty"><button id="pdpMinus"><i class="fa-solid fa-minus"></i></button><span id="pdpQty">${PDP.qty}</span><button id="pdpPlus"><i class="fa-solid fa-plus"></i></button></div>
+          <button class="btn pri" id="pdpAdd" ${q<=0?'disabled':''}>${sold?'<i class="fa-solid fa-ban"></i> TÜKENDİ':'<i class="fa-solid fa-cart-plus"></i> SEPETE EKLE'}</button>
+        </div>
+        <div class="perks-inline">
+          <span><i class="fa-solid fa-truck-fast"></i>Aynı gün kargo</span>
+          <span><i class="fa-solid fa-rotate-left"></i>14 gün iade</span>
+          <span><i class="fa-solid fa-shield-halved"></i>Güvenli ödeme</span>
+        </div>
+      </div>
+    </div>
+    <div class="pdp-more">
+      <div class="head"><h2>Benzer ürünler</h2><a href="#/shop?cat=${encodeURIComponent(p.cat)}">Tümünü gör <i class="fa-solid fa-arrow-right"></i></a></div>
+      <div class="grid stagger">${rel.map(productCard).join('')}</div>
+    </div>
+  </div>`;
+}
+
+function bindPdp(p){
+  const imgs = (p.images && p.images.length) ? p.images : [productImage(p.name, p.c[0], p.c[1], p.k)];
+  const redraw = () => { $('#app').innerHTML = pdpHTML(p); bindPdp(p); };
+  const go = n => { PDP.idx = (n + imgs.length) % imgs.length; redraw(); };
+  if($('#pdpPrev')) $('#pdpPrev').onclick = () => go(PDP.idx-1);
+  if($('#pdpNext')) $('#pdpNext').onclick = () => go(PDP.idx+1);
+  $$('.pdp .thumbs button').forEach(b => b.onclick = () => go(+b.dataset.th));
+  $('#pdpFav').onclick = () => {
+    const f = DB.read('dh_favs', []);
+    const on = !f.includes(p.id);
+    DB.write('dh_favs', on ? [...new Set([...f, p.id])] : f.filter(x => x !== p.id));
+    redraw();
+    toast(on ? 'Favorilere eklendi' : 'Favorilerden çıkarıldı');
+  };
+  const syncStock = () => {
+    const q = stockOf(p, PDP.sel);
+    const st = $('#pdpStock'), btn = $('#pdpAdd');
+    if(st) st.innerHTML = p.stock ? (q>0?`<i class="fa-solid fa-circle-check"></i>Stokta ${q} adet`:`<i class="fa-solid fa-triangle-exclamation"></i>Bu beden tükendi`) : '';
+    if(btn){ btn.disabled = q<=0; btn.innerHTML = q<=0 ? '<i class="fa-solid fa-ban"></i> TÜKENDİ' : '<i class="fa-solid fa-cart-plus"></i> SEPETE EKLE'; }
+  };
+  $$('#pdpSizes button').forEach(b => b.onclick = () => {
+    PDP.sel = b.dataset.sz;
+    $$('#pdpSizes button').forEach(x => x.classList.toggle('on', x === b));
+    syncStock();
+  });
+  const qtyEl = () => { const el = $('#pdpQty'); if(el) el.textContent = PDP.qty; };
+  $('#pdpMinus').onclick = () => { PDP.qty = Math.max(1, PDP.qty-1); qtyEl(); };
+  $('#pdpPlus').onclick = () => { PDP.qty = Math.min(10, PDP.qty+1); qtyEl(); };
+  $('#pdpAdd').onclick = () => { if(stockOf(p, PDP.sel) <= 0){ toast('Bu beden tükendi'); return; } addToCart(p.id, PDP.sel, PDP.qty); };
+}
+
+/* ---------- modal / çekmece kontrolü ---------- */
+function openModal(){ $('#modal').classList.add('on'); $('#scrim').classList.add('on'); document.body.style.overflow='hidden'; }
+function closeModal(){ $('#modal').classList.remove('on'); if(!$('#cartDrawer').classList.contains('on')) $('#scrim').classList.remove('on'); document.body.style.overflow=''; }
+function openCart(){ renderCart(); $('#cartDrawer').classList.add('on'); $('#scrim').classList.add('on'); document.body.style.overflow='hidden'; }
+function closeCart(){ $('#cartDrawer').classList.remove('on'); if(!$('#modal').classList.contains('on')) $('#scrim').classList.remove('on'); document.body.style.overflow=''; }
+
+/* ---------- hesap modalı ---------- */
+function openAuth(mode='login', pane='orders'){
+  const user = State.user();
+  $('#modalBox').className = 'box narrow';
+  if(user){
+    $('#modalBox').className = 'box';
+    $('#modalBox').innerHTML = `
+      <button class="mclose" data-close="modal"><i class="fa-solid fa-xmark"></i></button>
+      <div class="acct">
+        <div class="side">
+          <button class="${pane==='orders'?'on':''}" data-pane="orders"><i class="fa-solid fa-box"></i>Siparişlerim</button>
+          <button class="${pane==='profile'?'on':''}" data-pane="profile"><i class="fa-regular fa-user"></i>Hesap Bilgileri</button>
+          <button data-pane="logout"><i class="fa-solid fa-right-from-bracket"></i>Çıkış Yap</button>
+        </div>
+        <div class="pane" id="acctPane"></div>
+      </div>`;
+    $$('.acct .side button').forEach(b => b.onclick = () => {
+      if(b.dataset.pane === 'logout'){ logout(); closeModal(); toast('Çıkış yapıldı'); return; }
+      $$('.acct .side button').forEach(x => x.classList.toggle('on', x === b));
+      renderPane(b.dataset.pane);
+    });
+    renderPane(pane);
+  } else {
+    $('#modalBox').innerHTML = `
+      <button class="mclose" data-close="modal"><i class="fa-solid fa-xmark"></i></button>
+      <div class="tabs">
+        <button data-tab="login" class="${mode==='login'?'on':''}"><i class="fa-solid fa-right-to-bracket"></i> Giriş Yap</button>
+        <button data-tab="register" class="${mode==='register'?'on':''}"><i class="fa-solid fa-user-plus"></i> Kayıt Ol</button>
+      </div>
+      <div class="formpad" id="authPad"></div>`;
+    $$('.tabs button').forEach(b => b.onclick = () => { $$('.tabs button').forEach(x => x.classList.toggle('on', x === b)); renderAuthForm(b.dataset.tab); });
+    renderAuthForm(mode);
+  }
+  openModal();
+}
+function renderAuthForm(mode){
+  const pad = $('#authPad');
+  if(mode === 'login'){
+    pad.innerHTML = `
+      <div id="authMsg"></div>
+      <div class="field"><label>E-posta</label><input id="liEmail" type="email" autocomplete="email" placeholder="ornek@mail.com"></div>
+      <div class="field"><label>Şifre</label><input id="liPass" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+      <button class="btn pri block" id="liBtn"><i class="fa-solid fa-right-to-bracket"></i> GİRİŞ YAP</button>
+      <div class="or"><span>veya</span></div>
+      <button class="btn gho block gbtn" id="gLogin"><i class="fa-brands fa-google"></i> Google ile devam et</button>
+      <p class="hint" style="margin-top:12px">Hesabın yok mu? <a href="#" id="toReg" style="color:var(--acc)">Kayıt ol</a></p>`;
+    $('#gLogin').onclick = googleLogin;
+    $('#toReg').onclick = e => { e.preventDefault(); $$('.tabs button').forEach(x => x.classList.toggle('on', x.dataset.tab === 'register')); renderAuthForm('register'); };
+    $('#liBtn').onclick = async () => {
+      const msg = $('#authMsg'); msg.innerHTML = '';
+      try{ const u = await loginUser($('#liEmail').value, $('#liPass').value); closeModal(); updateAcctBtn(); toast(`Hoş geldin, ${u.name}`); }
+      catch(e){ msg.innerHTML = `<div class="msg err">${esc(e.message)}</div>`; }
+    };
+    $('#liPass').onkeydown = e => { if(e.key === 'Enter') $('#liBtn').click(); };
+  } else {
+    pad.innerHTML = `
+      <div id="authMsg"></div>
+      <div class="field"><label>İsim</label><input id="rgName" placeholder="Adın"></div>
+      <div class="field"><label>E-posta</label><input id="rgEmail" type="email" placeholder="ornek@mail.com"></div>
+      <div class="field"><label>Şifre</label><input id="rgPass" type="password" placeholder="En az 6 karakter"></div>
+      <button class="btn pri block" id="rgBtn"><i class="fa-solid fa-user-plus"></i> KAYIT OL</button>
+      <div class="or"><span>veya</span></div>
+      <button class="btn gho block gbtn" id="gReg"><i class="fa-brands fa-google"></i> Google ile kayıt ol</button>
+      <p class="hint" style="margin-top:12px">Şifren ${Api.on ? 'sunucuda PBKDF2 ile hash\'lenerek' : 'tarayıcında PBKDF2 ile hash\'lenerek'} saklanır; hiçbir yere gönderilmez.</p>`;
+    $('#gReg').onclick = googleLogin;
+    $('#rgBtn').onclick = async () => {
+      const msg = $('#authMsg'); msg.innerHTML = '';
+      try{ const u = await registerUser($('#rgName').value, $('#rgEmail').value, $('#rgPass').value); closeModal(); updateAcctBtn(); toast(`Kayıt tamam, hoş geldin ${u.name}`); }
+      catch(e){ msg.innerHTML = `<div class="msg err">${esc(e.message)}</div>`; }
+    };
+    $('#rgPass').onkeydown = e => { if(e.key === 'Enter') $('#rgBtn').click(); };
+  }
+}
+async function renderPane(pane){
+  const u = State.user();
+  const el = $('#acctPane');
+  if(!el || !u) return;
+  if(pane === 'orders'){
+    let mine = State.orders.filter(o => o.email === u.email).sort((a,b)=>b.date-a.date);
+    if(Api.on){
+      el.innerHTML = `<div class="empty"><i class="fa-solid fa-circle-notch fa-spin"></i> Siparişler yükleniyor…</div>`;
+      try{
+        const list = await Api.call('/api/orders');
+        el.innerHTML = `<h3 style="margin:0 0 14px;font-size:18px"><i class="fa-solid fa-box" style="color:var(--acc);margin-right:8px"></i>Siparişlerim</h3>` +
+          (list.length ? list.map(orderHTML).join('') : `<div class="empty">Henüz siparişin yok.<br><br><a class="btn pri sm" href="#/shop" data-close="modal"><i class="fa-solid fa-bag-shopping"></i> Alışverişe başla</a></div>`);
+      }catch(e){
+        el.innerHTML = `<div class="msg err">${esc(e.message || 'Siparişler alınamadı')}</div>`;
+      }
+      return;
+    }
+    el.innerHTML = `<h3 style="margin:0 0 14px;font-size:18px"><i class="fa-solid fa-box" style="color:var(--acc);margin-right:8px"></i>Siparişlerim</h3>` + (mine.length ? mine.map(orderHTML).join('') : `<div class="empty">Henüz siparişin yok.<br><br><a class="btn pri sm" href="#/shop" data-close="modal"><i class="fa-solid fa-arrow-right"></i> Alışverişe başla</a></div>`);
+  } else if(pane === 'profile'){
+    el.innerHTML = `
+      <h3 style="margin:0 0 14px;font-size:18px"><i class="fa-regular fa-user" style="color:var(--acc);margin-right:8px"></i>Hesap Bilgileri</h3>
+      <div class="field"><label>İsim</label><input value="${esc(u.name)}" disabled></div>
+      <div class="field"><label>E-posta</label><input value="${esc(u.email)}" disabled></div>
+      <div class="field"><label>Üyelik tarihi</label><input value="${new Date(u.created).toLocaleDateString('tr-TR')}" disabled></div>
+      ${u.provider === 'google' ? `<div class="msg ok" style="margin-top:6px"><i class="fa-brands fa-google"></i> Bu hesap Google ile bağlı.</div>` : ''}
+      <p class="hint">Hesap bilgilerini değiştirmek istersen destek@dripholmes.com'a yazabilirsin.</p>`;
+  }
+}
+function orderHTML(o){
+  return `<div class="order">
+    <div class="oh"><b>${esc(o.no)}</b><span class="status"><i class="fa-solid fa-truck-fast"></i>${esc(o.status)}</span></div>
+    <div class="hint">${new Date(o.date).toLocaleString('tr-TR')} • ${o.items.length} ürün • ${money(o.total)}</div>
+    <div class="oi">${o.items.map(i=>`<img src="${i.img}" title="${esc(i.name)}">`).join('')}</div>
+  </div>`;
+}
+function updateAcctBtn(){
+  const u = State.user();
+  $('#acctLbl').textContent = u ? u.name.split(' ')[0] : 'Hesabım';
+}
+
+/* ---------- ödeme ---------- */
+function openCheckout(){
+  if(!State.cart.length) return;
+  closeCart();
+  const u = State.user();
+  if(!u){
+    toast('Ödeme için önce giriş yap');
+    openAuth('login');
+    return;
+  }
+  const sub = cartSubtotal(), ship = sub >= 1500 ? 0 : 79, total = sub + ship;
+  $('#modalBox').className = 'box narrow';
+  $('#modalBox').innerHTML = `
+    <button class="mclose" data-close="modal">✕</button>
+    <div class="formpad">
+      <h3 style="margin:0 0 14px;font-size:20px;text-transform:uppercase"><i class="fa-solid fa-bag-shopping" style="color:var(--acc);margin-right:8px"></i>Siparişi tamamla</h3>
+      <div id="coMsg"></div>
+      <div class="co-sum">
+        ${State.cart.map(i=>`<div class="sumrow"><span>${esc(i.name)} × ${i.qty}</span><span>${money(i.price*i.qty)}</span></div>`).join('')}
+        <div class="sumrow"><span>Kargo</span><span>${ship ? money(ship) : 'Ücretsiz'}</span></div>
+        <div class="sumrow total"><span>Toplam</span><span>${money(total)}</span></div>
+      </div>
+      <div class="field"><label>Ad Soyad</label><input id="coName" value="${esc(u.name)}"></div>
+      <div class="field"><label>Telefon</label><input id="coPhone" placeholder="05xx xxx xx xx"></div>
+      <div class="field"><label>Adres</label><textarea id="coAddr" placeholder="Mahalle, sokak, no, ilçe, il"></textarea></div>
+      <div class="field"><label>Şehir</label><input id="coCity" placeholder="İstanbul"></div>
+      <button class="btn pri block" id="coBtn"><i class="fa-solid fa-lock"></i> ÖDEMEYE GEÇ</button>
+      <p class="hint" style="margin-top:10px" id="coHint"></p>
+    </div>`;
+  const hint = $('#coHint');
+  hint.textContent = Api.on && Api.cfg && Api.cfg.stripe
+    ? 'Ödeme Stripe ile güvenli şekilde alınır. Kart bilgilerin sitemize hiç girmez.'
+    : 'Sunucu bağlı değil ya da Stripe anahtarı tanımlı değil; sipariş kaydı oluşur, ödeme alınmaz.';
+  $('#coBtn').onclick = async () => {
+    const msg = $('#coMsg'); msg.innerHTML = '';
+    const name = $('#coName').value.trim(), phone = $('#coPhone').value.trim(), addr = $('#coAddr').value.trim(), city = $('#coCity').value.trim();
+    if(!name || !phone || !addr){ msg.innerHTML = `<div class="msg err">Lütfen ad, telefon ve adres alanlarını doldur.</div>`; return; }
+    const btn = $('#coBtn'); btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> SİPARİŞ OLUŞTURULUYOR';
+    try{
+      if(!Api.on){
+        // Sunucu yoksa eski yerel kayıt (çevrimdışı yedek)
+        const order = {no:uid('DH-'), email:u.email, date:Date.now(), status:'Hazırlanıyor', items:State.cart.map(i=>({...i})), total, pay:'Kapıda ödeme', name, phone, addr};
+        State.orders.push(order); State.cart = []; State.save(); renderCart(); closeModal(); toast(`Sipariş alındı: ${order.no}`); openAuth('login','orders');
+        return;
+      }
+      const res = await Api.call('/api/orders', {method:'POST', body:{
+        items: State.cart.map(i=>({id:i.id, size:i.size, qty:i.qty})),
+        name, phone, address:addr, city
+      }});
+      if(res.warning) toast(res.warning);
+      if(res.payment && res.payment.clientSecret){
+        await openStripeSheet(res.order, res.payment);
+      } else {
+        State.cart = []; State.save(); renderCart(); closeModal();
+        toast(`Sipariş alındı: ${res.order.no}`);
+        openAuth('login','orders');
+      }
+    }catch(e){
+      msg.innerHTML = `<div class="msg err">${esc(e.message || 'Ödeme başlatılamadı')}</div>`;
+      btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-lock"></i> ÖDEMEYE GEÇ';
+    }
+  };
+  openModal();
+}
+
+/* Stripe Payment Element: kart bilgisi Stripe iframe'inde toplanır, sitemize girmez */
+let stripeJs = null, stripeEl = null, stripeIntent = null;
+function loadStripeJs(){
+  return new Promise((resolve, reject) => {
+    if(window.Stripe) return resolve(window.Stripe);
+    if(stripeJs) return stripeJs.then(resolve, reject);
+    stripeJs = new Promise((res, rej) => {
+      const sc = document.createElement('script');
+      sc.src = 'https://js.stripe.com/v3';
+      sc.onload = () => res(window.Stripe);
+      sc.onerror = () => rej(new Error('Stripe.js yüklenemedi'));
+      document.head.appendChild(sc);
+    });
+    stripeJs.then(resolve, reject);
+  });
+}
+async function openStripeSheet(order, payment){
+  const pk = payment.publishableKey || (Api.cfg && Api.cfg.stripePublishableKey);
+  if(!pk){ toast('Stripe publishable key tanımlı değil'); return; }
+  $('#modalBox').className = 'box narrow';
+  $('#modalBox').innerHTML = `
+    <button class="mclose" data-close="modal">✕</button>
+    <div class="formpad">
+      <h3 style="margin:0 0 6px;font-size:20px;text-transform:uppercase"><i class="fa-solid fa-credit-card" style="color:var(--acc);margin-right:8px"></i>Ödeme</h3>
+      <p class="hint" style="margin:0 0 14px">Sipariş ${esc(order.no)} • ${money(order.total)}</p>
+      <div id="payMsg"></div>
+      <div id="payment-element" class="paybox"></div>
+      <button class="btn pri block" id="payBtn" style="margin-top:14px"><i class="fa-solid fa-lock"></i> ${money(order.total)} ÖDE</button>
+      <p class="hint" style="margin-top:10px">Kart bilgileri Stripe tarafından işlenir; sitemizde saklanmaz.</p>
+    </div>`;
+  openModal();
+  try{
+    const Stripe = await loadStripeJs();
+    const stripe = Stripe(pk);
+    stripeEl = stripe.elements({clientSecret: payment.clientSecret, appearance:{theme:'stripe'}});
+    const element = stripeEl.create('payment');
+    element.mount('#payment-element');
+    stripeIntent = order;
+    $('#payBtn').onclick = async () => {
+      const msg = $('#payMsg'); msg.innerHTML = '';
+      const btn = $('#payBtn'); btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> ÖDENİYOR';
+      const {error, paymentIntent} = await stripe.confirmPayment({elements: stripeEl, redirect:'if_required'});
+      if(error){ msg.innerHTML = `<div class="msg err">${esc(error.message || 'Ödeme başarısız')}</div>`; btn.disabled = false; btn.innerHTML = `<i class="fa-solid fa-lock"></i> ${money(order.total)} ÖDE`; return; }
+      if(paymentIntent && (paymentIntent.status === 'succeeded' || paymentIntent.status === 'processing')){
+        State.cart = []; State.save(); renderCart();
+        toast(`Ödeme alındı: ${order.no}`);
+        closeModal();
+        openAuth('login','orders');
+      } else {
+        msg.innerHTML = `<div class="msg err">Ödeme tamamlanmadı (${esc(paymentIntent ? paymentIntent.status : 'bilinmiyor')})</div>`;
+        btn.disabled = false; btn.innerHTML = `<i class="fa-solid fa-lock"></i> ${money(order.total)} ÖDE`;
+      }
+    };
+  }catch(e){
+    $('#payMsg').innerHTML = `<div class="msg err">${esc(e.message || 'Ödeme formu açılamadı')}</div>`;
+  }
+}
+
+/* ---------- toast ---------- */
+let toastTimer;
+function toast(t){
+  const el = $('#toast'); el.textContent = t; el.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('on'), 2200);
+}
+
+/* ---------- global olaylar ---------- */
+document.addEventListener('click', e => {
+  const card = e.target.closest('.card');
+  const addBtn = e.target.closest('[data-add]');
+  if(addBtn){
+    e.stopPropagation();
+    const p = CATALOG.find(x => x.id === addBtn.dataset.add);
+    if(p){ const sz = p.sizes.find(sz => stockOf(p, sz) > 0); if(sz) addToCart(p.id, sz, 1); else toast('Bu ürün tükendi'); }
+    return;
+  }
+  if(card){ openProduct(card.dataset.pid); return; }
+
+  const qbtn = e.target.closest('[data-qty]');
+  if(qbtn){ const it = State.cart.find(i => i.key === qbtn.dataset.qty); if(it) setQty(it.key, it.qty + (+qbtn.dataset.d)); return; }
+  const rmb = e.target.closest('[data-rm]');
+  if(rmb){ removeFromCart(rmb.dataset.rm); return; }
+
+  if(e.target.closest('[data-close="modal"]') || e.target.id === 'modal'){ closeModal(); return; }
+  if(e.target.closest('[data-close="cart"]') || e.target.id === 'scrim'){ closeCart(); closeModal(); return; }
+
+  const navA = e.target.closest('[data-nav]');
+  if(navA && navA.getAttribute('href') === '#/'){ /* ok */ }
+
+  const footAcct = e.target.closest('[data-open]');
+  if(footAcct && e.target.tagName === 'A'){
+    e.preventDefault();
+    const kind = footAcct.dataset.open;
+    if(kind === 'register') openAuth('register');
+    else if(kind === 'orders') { if(State.user()) openAuth('login','orders'); else openAuth('login'); }
+    else openAuth('login');
+    return;
+  }
+});
+
+$('#cartBtn').onclick = openCart;
+$('#acctBtn').onclick = () => openAuth('login');
+$('#q').addEventListener('keydown', e => {
+  if(e.key === 'Enter'){ const v = e.target.value.trim(); if(v) location.hash = '#/search?q=' + encodeURIComponent(v); }
+});
+window.addEventListener('hashchange', route);
+
+/* ---------- başlat ---------- */
+async function init(){
+  // şerit metni
+  const m = $('#marquee');
+  const txt = ['Aynı gün kargo', '14 gün koşulsuz iade', '%40\'a varan indirim', '256 bit SSL ile güvenli alışveriş', 'DripHolmes — drip giyim & streetwear'];
+  m.innerHTML = (txt.join(' • ') + ' • ').repeat(6).split(' • ').filter(Boolean).map(s => `<span>${esc(s)}</span>`).join('');
+
+  // ana menü (driphome.com.tr menüsü)
+  $('#mainnav').innerHTML = MENU.map(m => m[2].length
+    ? `<div class="mega"><a href="${m[1]}" data-nav="${m[1]}">${m[0]}</a><div class="drop">${m[2].map(x=>`<a href="${x[1]}">${esc(x[0])}<i class="fa-solid fa-chevron-right"></i></a>`).join('')}</div></div>`
+    : `<a href="${m[1]}" data-nav="${m[1]}">${m[0]}</a>`).join('');
+  // mobil menü
+  const mp = document.createElement('div'); mp.className='mnav'; mp.id='mnav';
+  mp.innerHTML = `<div class="panel"><button class="iconbtn close" id="mnavClose"><i class="fa-solid fa-xmark"></i></button>
+    ${MENU.map(m => `<h4>${m[0].replace(/<[^>]+>/g,'')}</h4><a href="${m[1]}" class="mnavlink">${esc(m[0].replace(/<[^>]+>/g,''))}</a>${m[2].map(x=>`<a class="sub mnavlink" href="${x[1]}">${esc(x[0])}</a>`).join('')}`).join('')}</div>`;
+  document.body.appendChild(mp);
+  $('#mnavBtn').onclick = () => mp.classList.add('on');
+  $('#mnavClose').onclick = () => mp.classList.remove('on');
+  mp.addEventListener('click', e => { if(e.target === mp || e.target.classList.contains('mnavlink')) mp.classList.remove('on'); });
+
+  // Sunucu (gerçek sipariş / ödeme / Google girişi) varsa bağlan
+  await Api.init();
+  if(Api.on){
+    try{ const {user} = await Api.call('/api/auth/me', {timeout:2500}); State.me = user || null; }catch(e){ State.me = null; }
+  }
+  // Google OAuth dönüşü: #/?login=ok  veya  #/?auth_error=...
+  const hp = new URLSearchParams((location.hash.split('?')[1]) || '');
+  if(hp.get('login') === 'ok' || hp.get('auth_error')){
+    const err = hp.get('auth_error');
+    history.replaceState(null, '', '#/');
+    if(err) toast(decodeURIComponent(err)); else if(State.me) toast(`Hoş geldin, ${State.me.name}`);
+  }
+  route();
+  renderCart();
+  updateAcctBtn();
+
+  // hero slider
+  let hsi = 0;
+  const slides = $$('.hero-swipe .slide');
+  const dots = $$('.hero-swipe .dots button');
+  const setHero = i => { hsi = i; slides.forEach((el,k)=>el.classList.toggle('on',k===i)); dots.forEach((el,k)=>el.classList.toggle('on',k===i)); };
+  dots.forEach((d,k)=> d.onclick = () => setHero(k));
+  if(slides.length > 1) setInterval(() => setHero((hsi+1)%slides.length), 4200);
+
+}
+init().catch(e => console.error(e));
+</script>
+</body>
+</html>
